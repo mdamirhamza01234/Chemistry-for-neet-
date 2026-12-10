@@ -3219,9 +3219,9 @@
       try { console.error(e); } catch (x) {}
     }
   }
-  /* ===== NEET PYQ (biology): chapter / year se purane sawal, offline ===== */
+  /* ===== NEET PYQ (chemistry): chapter / year se purane sawal, offline ===== */
   var PQ = window.PYQ_IDX || null, PQIMG = null;
-  var PQ_OF = { 1: ['living_world'], 2: ['classification'], 3: ['plant_kingdom'], 4: ['animal_kingdom'], 5: ['morphology_plants'], 6: ['anatomy_plants'], 7: ['structural_animals'], 8: ['cell'], 9: ['biomolecules'], 10: ['cell_cycle'], 11: ['photosynthesis'], 12: ['respiration_plants'], 13: ['plant_growth'], 14: ['breathing'], 15: ['body_fluids'], 16: ['excretion'], 17: ['locomotion'], 18: ['neural_control'], 19: ['chemical_coordination'], 101: ['sexual_repro_plants'], 102: ['human_repro'], 103: ['repro_health'], 104: ['genetics'], 105: ['molecular_basis'], 106: ['evolution'], 107: ['human_health'], 108: ['microbes'], 109: ['biotech_principles'], 110: ['biotech_applications'], 111: ['organisms_populations'], 112: ['ecosystem'], 113: ['biodiversity'] };
+  var PQ_OF = { 1: ['basic_concepts'], 2: ['atomic_structure'], 3: ['periodic_table'], 4: ['bonding'], 5: ['thermodynamics'], 6: ['equilibrium'], 7: ['redox'], 8: ['goc'], 9: ['hydrocarbons'], 10: ['solutions'], 11: ['electrochemistry'], 12: ['kinetics'], 13: ['d_f_block'], 14: ['coordination'], 15: ['haloalkanes'], 16: ['alcohols'], 17: ['aldehydes'], 18: ['amines'], 19: ['biomolecules'], 20: ['practical'], 21: ['practical'], 101: ['basic_concepts'], 102: ['atomic_structure'], 103: ['periodic_table'], 104: ['bonding'], 105: ['states_of_matter'], 106: ['thermodynamics'], 107: ['equilibrium'], 108: ['redox'], 109: ['hydrogen'], 110: ['s_block'], 111: ['p_block_13_14'], 112: ['goc'], 113: ['hydrocarbons'], 114: ['environmental'], 115: ['solid_state'], 116: ['solutions'], 117: ['electrochemistry'], 118: ['kinetics'], 119: ['surface_chemistry'], 120: ['metallurgy'], 121: ['p_block_15_18'], 122: ['d_f_block'], 123: ['coordination'], 124: ['haloalkanes'], 125: ['alcohols'], 126: ['aldehydes'], 127: ['amines'], 128: ['biomolecules'], 129: ['polymers'], 130: ['everyday'] };
   var PQ_STOP = new Set('the and for with this that kya hai hain mein se ka ki ke ko ne par aur jo konsa konse kaun kaise sawal sawaal question questions paper neet pyq batao bata dikhao dikha bhejo bhej aaya aaye aayi wala wale wali which what from are was chapter topic liye list sabhi saare sare all show give physics gaya gaye tha thi the pucha puchha puche kitne kitna ab tak abhi pehle pichle previous year years'.split(' '));
   function pqTok(t) { return (String(t).toLowerCase().match(/[a-z0-9]+/g) || []).filter(function (w) { return w.length > 2 && !PQ_STOP.has(w) && !/^20\d\d$/.test(w); }); }
   function pqNorm(t) { return String(t).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
@@ -3292,7 +3292,7 @@
         if (!S.key) { el.insertAdjacentHTML('beforeend', '<div class="pyqa">Samjhane ke liye internet aur ⚙ Settings mein Gemini key chahiye.</div>'); return; }
         e.remove(); var x = document.createElement('div'); x.className = 'pyqa'; x.textContent = 'Samjha raha hoon…'; el.appendChild(x); x.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         try {
-          var g = await askGemini(RULES, [{ role: 'user', text: 'Photo mein NEET ka ek biology sawal hai.' + ((d.a === 'drop' || !d.a) ? '' : ' NTA answer key ke mutabik sahi option: ' + d.a + '.') + ' Simple Hinglish mein step-by-step samjhao ki ye option kyun sahi hai, zaroori formula likho. Sahi option badalna mat.', img: { mime: 'image/webp', data: d.i } }], function (t) { x.innerHTML = md(t); }, thinkPlan('samjhao', true));
+          var g = await askGemini(RULES, [{ role: 'user', text: 'Photo mein NEET ka ek chemistry sawal hai.' + ((d.a === 'drop' || !d.a) ? '' : ' NTA answer key ke mutabik sahi option: ' + d.a + '.') + ' Simple Hinglish mein step-by-step samjhao ki ye option kyun sahi hai, zaroori formula likho. Sahi option badalna mat.', img: { mime: 'image/webp', data: d.i } }], function (t) { x.innerHTML = md(t); }, thinkPlan('samjhao', true));
           x.innerHTML = md(g.text);
         } catch (er) { x.textContent = '⚠ ' + (er && er.message || 'Jawab nahi aaya'); }
       };
@@ -3358,12 +3358,12 @@
     var pn = papers ? papers.map(function (p) { return PQ.papers[p].t; }).join(' + ') : 'sab papers (2011–2026)';
     if (!ids.length && nums.length && papers) {
       var hs = []; papers.forEach(function (pi) { nums.forEach(function (n) { if (PQ.papers[pi].q[n]) hs.push({ pi: pi, n: n }); }); });
-      if (!hs.length) { pqBot('Biology ke sawal paper ke hisaab se Q1/Q46/Q91 se Q180/200 tak alag-alag numbering mein hain. Q number ke saath saal bhi likho (jaise NEET 2024 Q150). Physics/Chemistry yahan nahi hain.'); return true; }
+      if (!hs.length) { pqBot('Chemistry ke sawal paper ke hisaab se alag-alag numbering mein hain (Q1/Q46/Q51/Q91/Q136/Q151 se). Q number ke saath saal bhi likho (jaise NEET 2024 Q150). Physics/Biology yahan nahi hain.'); return true; }
       await pqShow(hs, 0); return true;
     }
     if (!ids.length) {
       var all = pqHits(null, papers), cnt = {}; all.forEach(function (h) { PQ.papers[h.pi].q[h.n].forEach(function (c) { cnt[c] = (cnt[c] || 0) + 1; }); });
-      var el = pqBot('<b>' + esc2(pn) + '</b>: biology ke ' + all.length + ' sawal. Chapter chuno 👇<div class="pyqb">' + Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).map(function (c) { return '<button data-c="' + c + '">' + esc2(PQ.chapters[c][0]) + ' (' + cnt[c] + ')</button>'; }).join('') + '</div>');
+      var el = pqBot('<b>' + esc2(pn) + '</b>: chemistry ke ' + all.length + ' sawal. Chapter chuno 👇<div class="pyqb">' + Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).map(function (c) { return '<button data-c="' + c + '">' + esc2(PQ.chapters[c][0]) + ' (' + cnt[c] + ')</button>'; }).join('') + '</div>');
       el.querySelectorAll('button').forEach(function (b) { b.onclick = function () { var c = b.dataset.c; pqChapterOut([c], papers); }; });
       return true;
     }
