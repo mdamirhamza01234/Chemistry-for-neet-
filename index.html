@@ -89,6 +89,43 @@
     padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
   }
 
+  /* ---------- update popup ---------- */
+  .upd-bg { position: fixed; inset: 0; z-index: 95; display: none; align-items: center; justify-content: center; padding: 22px; background: rgba(2,6,16,.7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .upd-bg.show { display: flex; animation: rise .25s ease both; }
+  .upd-card { width: min(100%, 380px); border-radius: 24px; padding: 24px 22px 20px; background: linear-gradient(160deg, #162447, #131d35 60%); border: 1px solid #2d4373; box-shadow: 0 24px 70px rgba(0,0,0,.6); text-align: center; }
+  .upd-ic { width: 60px; height: 60px; margin: 0 auto 14px; border-radius: 20px; display: grid; place-items: center; background: linear-gradient(135deg, #2563eb, #22d3ee); box-shadow: 0 10px 26px rgba(37,99,235,.4); }
+  .upd-ic svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .upd-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .upd-card .upd-v { display: inline-block; font-size: 12px; font-weight: 700; color: var(--amber); padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(251,191,36,.35); background: rgba(251,191,36,.08); margin-bottom: 12px; }
+  .upd-card p { font-size: 13.5px; line-height: 1.6; color: #c6d3ec; }
+  .upd-notes { margin-top: 12px; text-align: left; max-height: 120px; overflow: auto; font-size: 12.5px; line-height: 1.55; color: #aebbd6; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--line); white-space: pre-wrap; }
+  .upd-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+  .upd-actions button { height: 48px; border-radius: 14px; font-size: 15px; font-weight: 700; }
+  .upd-go { background: linear-gradient(135deg, #2563eb, #0891b2); color: #fff; box-shadow: 0 8px 22px rgba(37,99,235,.35); }
+  .upd-later { color: var(--muted); background: transparent; }
+  .gdl { margin: 10px 0 4px; }
+  .gdl-bar { height: 8px; border-radius: 8px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .gdl-bar i { display: block; height: 100%; width: 0; border-radius: 8px; background: linear-gradient(90deg, #22d3ee, #2563eb); transition: width .25s; }
+  .gdl-txt { margin-top: 6px; font-size: 12px; color: #c6d3ec; }
+  .btn2.prim { background: linear-gradient(135deg, #2563eb, #0891b2); color: #fff; border-color: transparent; }
+  .keylink { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; color: #22d3ee; text-decoration: none; }
+  .upd-prog { margin-top: 16px; display: none; }
+  .upd-prog.on { display: block; }
+  .upd-prog .pb { height: 8px; border-radius: 8px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .upd-prog .pb i { display: block; height: 100%; width: 0; border-radius: 8px; background: linear-gradient(90deg, #22d3ee, #2563eb); transition: width .25s; }
+  .upd-prog .pt { margin-top: 8px; font-size: 12.5px; color: #c6d3ec; }
+  .upd-hint { margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+
+  /* ---------- class cards (swipe) ---------- */
+  .hero-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; padding: 0 0 26px; margin-bottom: -26px; }
+  .hero-track::-webkit-scrollbar { display: none; }
+  .hero-track .hero { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+  .hero.h12 { background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 45%, #db2777 100%); box-shadow: 0 14px 34px rgba(124, 58, 237, .28); }
+  .hero-stats .swipe { background: rgba(0,0,0,.22); }
+  .hero-dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 0; }
+  .hero-dots button { width: 8px; height: 8px; border-radius: 99px; background: var(--line); border: 0; padding: 0; transition: all .2s; }
+  .hero-dots button.on { width: 22px; background: var(--blue); }
+
   .search {
     margin: 16px 0 6px; display: flex; align-items: center; gap: 10px;
     background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 0 14px; height: 50px;
@@ -176,7 +213,7 @@
     box-shadow: 0 16px 40px rgba(124, 58, 237, .35);
   }
   .ring { overflow: hidden; isolation: isolate; }
-  .ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center top; border: 4px solid var(--bg); display: block; background: #0f3d33; }
+  .ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center top; border: 4px solid var(--bg); display: block; background: #12306b; }
   .who h3 { margin-top: 16px; font-size: 21px; font-weight: 700; }
   .who .role { color: var(--amber); font-size: 13px; font-weight: 600; margin: 3px 0 12px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 280px; }
@@ -367,6 +404,52 @@
   html.kb .nav { display: none; }
   html.kb #view-ai:not([hidden]) { bottom: 0; }
 
+  /* ---------- Ask AI: Google AI Edge Gallery style ---------- */
+  html.ai-on .appbar { display: none; }
+  html.ai-on .nav { display: none; }
+  html.ai-on #view-ai:not([hidden]) { bottom: var(--safe-b, 0px); }
+  html.ai-on.kb #view-ai:not([hidden]) { bottom: 0; }
+  #view-ai:not([hidden]) { top: 0; max-width: none; padding: calc(var(--safe-t, 0px) + 8px) 14px 0; background: #121212; --g-accent: #e5645b; }
+  #view-ai .ai-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 4px; padding-bottom: 4px; }
+  #view-ai .ai-actions { justify-self: end; display: flex; gap: 0; }
+  .gbtn { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: transparent; border: 0; color: #e8e8e8; transition: background .15s; }
+  .gbtn:active { background: #2a2a2a; }
+  .gbtn svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .gtitle { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+  .gt { display: flex; align-items: center; gap: 8px; color: var(--g-accent); font-size: 21px; font-weight: 600; padding-top: 7px; }
+  .gt svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #aiStatus { display: inline-flex; align-items: center; gap: 8px; max-width: 74vw; min-height: 38px; padding: 6px 12px 6px 8px; border-radius: 999px; background: #262626; border: 0; color: #f1f1f1; font-size: 14.5px; font-weight: 500; line-height: 1.25; text-align: left; }
+  #aiStatus::after { content: ''; flex: none; margin-left: 2px; border: 5px solid transparent; border-top-color: #cfcfcf; border-bottom: 0; }
+  #aiStatus i { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--g-accent); display: inline-block; margin: 0; box-shadow: none; }
+  #aiStatus.on i { background: #3ecf8e; }
+  #view-ai .ai-scope { margin: 8px 0 2px; justify-content: center; }
+  #view-ai .ai-scope > span:not(.keep) { display: none; }
+  #view-ai .ai-scope .select { width: auto; min-width: 210px; max-width: 100%; height: 36px; padding: 0 14px; border-radius: 999px; background: #1e1e1e; border: 1px solid #343434; color: #cfcfcf; font-size: 13.5px; text-align: center; text-align-last: center; }
+  #view-ai .select:focus { border-color: var(--g-accent); box-shadow: none; }
+  #view-ai .chat { padding: 8px 2px 10px; gap: 18px; }
+  #view-ai .msg { font-size: 16px; }
+  #view-ai .msg.user { background: #2c2c2e; color: #f5f5f5; border-radius: 22px 22px 8px 22px; }
+  #view-ai .msg.ai { background: none; border: 0; border-radius: 0; padding: 2px; max-width: 100%; color: #e6e6e6; }
+  #view-ai .msg.ai.err { background: rgba(229,100,91,.1); border: 1px solid rgba(229,100,91,.4); border-radius: 14px; padding: 10px 12px; }
+  #view-ai .msg code { background: #2a2a2a; }
+  #view-ai .meta span { background: #242424; border-color: #363636; color: #bdbdbd; }
+  #view-ai .meta .eng { color: #f0a8a2; }
+  .gempty { margin: auto; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 16px 6px 8px; }
+  .gempty h2 { font-size: 46px; font-weight: 500; letter-spacing: -.5px; color: #ececec; margin: 0 0 12px; }
+  .gempty p { font-size: 17px; line-height: 1.5; color: #b9b9b9; max-width: 300px; margin: 0 0 22px; }
+  .gempty .suggest { justify-content: center; }
+  #view-ai .suggest button { background: #1e1e1e; border: 1px solid #353535; color: #d6d6d6; }
+  #view-ai .suggest button:active { border-color: var(--g-accent); }
+  #view-ai .composer { padding: 6px 0 10px; }
+  #view-ai .composer-in { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "ta ta ta" "att . send"; align-items: center; gap: 4px 8px; background: #1e1e1e; border: 1px solid #3a3a3a; border-radius: 28px; padding: 14px 12px 10px 18px; box-shadow: none; }
+  #view-ai .composer-in:focus-within { border-color: #5e5e5e; }
+  #view-ai .composer textarea { grid-area: ta; font-size: 17px; padding: 2px 4px 8px 0; color: #f0f0f0; }
+  #view-ai .composer textarea::placeholder { color: #8c8c8c; }
+  #view-ai .attach { grid-area: att; width: 44px; height: 44px; background: transparent; border: 1px solid #4a4a4a; color: #e6e6e6; }
+  #view-ai .send { grid-area: send; width: 48px; height: 48px; background: #5b2926; }
+  #view-ai .send svg { stroke: none; fill: #fff; width: 22px; height: 22px; }
+  #view-ai .aprev { background: #1e1e1e; border-color: #3a3a3a; }
+
   /* ---------- hamburger drawer + home cards ---------- */
   .brand { min-width: 0; } .brand h1, .brand p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @media (max-width: 430px) { .appbar .badge { display: none; } }
@@ -493,6 +576,75 @@
   .sec-h span { flex: none; font-size: 12px; font-weight: 700; color: var(--amber); border: 1px solid rgba(251, 191, 36, .35); background: rgba(251, 191, 36, .08); padding: 5px 10px; border-radius: 999px; }
   .sub-h { grid-column: 1 / -1; margin: 6px 4px 0; font-size: 12px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; color: var(--muted); }
   .sec-h[hidden], .sub-h[hidden] { display: none; }
+  /* ---- v54: in-app picker, offline model list ---- */
+  .chapbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; cursor: pointer; }
+  #view-ai .ai-scope .chapbtn { min-width: 210px; max-width: 100%; height: 36px; padding: 0 14px; border-radius: 999px; background: #1e1e1e; border: 1px solid #343434; color: #cfcfcf; font-size: 13.5px; }
+  #view-ai .ai-scope .chapbtn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.4; flex: none; }
+  .chapbtn.wide { width: 100%; height: 44px; justify-content: space-between; padding: 0 14px; border-radius: 13px; background: var(--surface); border: 1px solid var(--line); color: var(--text); font-size: 14.5px; }
+  .chapbtn.wide svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.4; flex: none; }
+  #pick { z-index: 80; }
+  .pk h3 { margin-bottom: 8px; }
+  .pk-g { font-size: 11.5px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; color: var(--muted); margin: 14px 4px 6px; }
+  .pk-i { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px 12px; margin: 2px 0; border-radius: 14px; background: transparent; border: 1px solid transparent; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
+  .pk-i:active { background: rgba(255,255,255,.07); }
+  .pk-i.on { background: rgba(59,130,246,.16); border-color: rgba(59,130,246,.45); }
+  .pk-i b { font-weight: 700; display: block; }
+  .pk-i small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .pk-i svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .sec { margin-top: 18px; padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+  .sec h4 { font-size: 15px; margin-bottom: 2px; }
+  .ramnote { font-size: 12.5px; color: var(--muted); margin: 6px 0 4px; }
+  .mrow { margin-top: 10px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.035); }
+  .mrow.act { border-color: rgba(52,211,153,.55); }
+  .mrow .mt { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mrow .mt b { font-size: 14.5px; }
+  .mrow .mt .sz { color: var(--muted); font-size: 12.5px; }
+  .mrow .ramb { margin-left: auto; font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: rgba(59,130,246,.2); color: #9cc2ff; white-space: nowrap; }
+  .mrow .ramb.best { background: rgba(52,211,153,.22); color: #6ee7b7; }
+  .mrow .ramb.heavy { background: rgba(251,146,60,.2); color: #fdba74; }
+  .mrow p { font-size: 12px; color: var(--muted); margin: 6px 0 0; line-height: 1.45; }
+  .mrow .btn-row { margin-top: 10px; }
+  .adv { margin-top: 12px; }
+  /* ---- v56: Ask AI uses the app's own blue/cyan theme + one-row selectors ---- */
+  #view-ai:not([hidden]) { background: radial-gradient(900px 480px at 50% -8%, #17306b 0%, transparent 62%), var(--bg); --g-accent: var(--cyan); }
+  #view-ai .gbtn { color: var(--text); } #view-ai .gbtn:active { background: var(--surface2); }
+  #view-ai .gt { color: var(--cyan); }
+  #view-ai .gt span { background: linear-gradient(135deg, #60a5fa, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #view-ai .ai-scope { display: flex; gap: 8px; align-items: center; justify-content: stretch; margin: 6px 0 4px; }
+  #view-ai .ai-scope > #aiStatus, #view-ai .ai-scope > .chapbtn { flex: 1 1 0; min-width: 0; max-width: none; width: auto; height: 40px; min-height: 40px; padding: 0 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); color: var(--text); font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: flex-start; gap: 8px; }
+  #view-ai .ai-scope > .chapbtn { justify-content: space-between; }
+  #view-ai .ai-scope > #aiStatus > span, #view-ai .ai-scope > .chapbtn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; text-align: left; flex: 1; }
+  #view-ai .ai-scope > #aiStatus > span { display: block; }
+  #aiStatus::after { margin-left: auto; border-top-color: var(--muted); }
+  #view-ai .ai-scope svg { color: var(--muted); }
+  #aiStatus i { width: 12px; height: 12px; background: #f59e0b; }
+  #aiStatus.on i { background: #34d399; box-shadow: 0 0 0 3px rgba(52,211,153,.2); }
+  #view-ai .ai-scope > #aiStatus, #view-ai .ai-scope > .chapbtn, #view-ai .ai-scope > #aiStatus > span, #view-ai .ai-scope > .chapbtn > span { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
+  #view-ai .ai-scope > #aiStatus:active, #view-ai .ai-scope > .chapbtn:active { border-color: var(--blue); }
+  #view-ai .msg.user { background: linear-gradient(135deg, #2563eb, #0e7490); color: #fff; }
+  #view-ai .msg.ai { color: var(--text); }
+  #view-ai .msg code { background: var(--surface2); }
+  #view-ai .meta span { background: var(--surface); border-color: var(--line); color: var(--muted); }
+  #view-ai .meta .eng { color: var(--cyan); }
+  .gempty h2 { background: linear-gradient(135deg, #93c5fd, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .gempty p { color: var(--muted); }
+  #view-ai .suggest button { background: var(--surface); border-color: var(--line); color: var(--text); }
+  #view-ai .suggest button:active { border-color: var(--blue); }
+  #view-ai .composer-in { background: var(--surface); border-color: var(--line); }
+  #view-ai .composer-in:focus-within { border-color: var(--blue); }
+  #view-ai .composer textarea { color: var(--text); } #view-ai .composer textarea::placeholder { color: var(--muted); }
+  #view-ai .attach { border-color: var(--line); color: var(--text); }
+  #view-ai .send { background: linear-gradient(135deg, var(--blue), var(--cyan)); }
+  #view-ai .aprev { background: var(--surface); border-color: var(--line); }
+  #view-ai .select:focus { border-color: var(--blue); }
+  /* ---- NEET PYQ answers inside Chemistry AI ---- */
+  #view-ai .qimg { display: block; width: 100%; margin-top: 8px; border-radius: 12px; background: #fff; }
+  #view-ai .pyqh { font-size: 13px; color: var(--muted); }
+  #view-ai .pyqh b { color: var(--text); }
+  #view-ai .pyqb { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  #view-ai .pyqb button { padding: 8px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 600; }
+  #view-ai .pyqb button:active { border-color: var(--blue); }
+  #view-ai .pyqa { margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.4); font-size: 14.5px; }
 </style>
 </head>
 <body>
@@ -541,7 +693,6 @@
       <div class="hero-stats"><span>51 Chapters</span><span>New + Old NCERT</span><span>Works Offline</span></div>
     </div>
 
-
     <div class="dash" id="dash">
       <button class="dcard recent" id="dRecent" type="button">
         <span class="ic" style="background:rgba(255,255,255,.16)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
@@ -560,7 +711,7 @@
 
     <label class="search" id="searchBox">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Search chapter (e.g. Cell)" aria-label="Search chapters">
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Search chapter (e.g. Cell Cycle)" aria-label="Search chapters">
       <button class="clear" id="clearQ" type="button" aria-label="Clear search"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </label>
 
@@ -1035,6 +1186,123 @@
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
+      <button class="chapter" type="button" data-cls="12" data-n="101" data-search="sexual reproduction in flowering plants flower, pollination, double fertilisation, seed and fruit flower structure: androecium, gynoecium microsporogenesis, pollen grain, male gametophyte megasporogenesis, embryo sac, female gametophyte pollination: autogamy, geitonogamy, xenogamy, agents outbreeding devices, pollen-pistil interaction double fertilisation and triple fusion endosperm development and embryo development seed, fruit formation, apomixis, polyembryony" style="--h:20" aria-label="Open Sexual Reproduction in Flowering Plants PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
+        <span class="info">
+          <span class="num">12th Chapter 01</span>
+          <span class="title">Sexual Reproduction in Flowering Plants</span>
+          <span class="sub">Flower, Pollination, Double Fertilisation, Seed &amp; Fruit</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <button class="chapter" type="button" data-cls="12" data-n="102" data-search="human reproduction male and female reproductive systems, gametogenesis, pregnancy male reproductive system: testis, ducts, glands female reproductive system: ovary, uterus, mammary glands spermatogenesis and oogenesis menstrual cycle and hormones fertilisation, implantation, embryo development pregnancy, placenta, parturition and lactation" style="--h:43" aria-label="Open Human Reproduction PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
+        <span class="info">
+          <span class="num">12th Chapter 02</span>
+          <span class="title">Human Reproduction</span>
+          <span class="sub">Male &amp; Female Reproductive Systems, Gametogenesis, Pregnancy</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <button class="chapter" type="button" data-cls="12" data-n="103" data-search="reproductive health birth control, mtp, stds, infertility reproductive health problems and strategies population explosion and birth control contraceptive methods: iud, pills, barrier, surgical medical termination of pregnancy sexually transmitted diseases infertility and art: ivf, zift, gift, icsi, ai" style="--h:66" aria-label="Open Reproductive Health PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
+        <span class="info">
+          <span class="num">12th Chapter 03</span>
+          <span class="title">Reproductive Health</span>
+          <span class="sub">Birth Control, MTP, STDs, Infertility</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <button class="chapter" type="button" data-cls="12" data-n="104" data-search="principles of inheritance and variation mendel's laws, linkage, sex determination, genetic disorders mendel's experiments, monohybrid and dihybrid cross law of dominance, segregation, independent assortment incomplete dominance, codominance, multiple alleles, abo blood groups pleiotropy, polygenic inheritance chromosomal theory of inheritance linkage, recombination, gene mapping sex determination, sex-linked inheritance mutation, pedigree analysis, mendelian and chromosomal disorders" style="--h:89" aria-label="Open Principles of Inheritance and Variation PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
+        <span class="info">
+          <span class="num">12th Chapter 04</span>
+          <span class="title">Principles of Inheritance and Variation</span>
+          <span class="sub">Mendel's Laws, Linkage, Sex Determination, Genetic Disorders</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <button class="chapter" type="button" data-cls="12" data-n="105" data-search="molecular basis of inheritance dna, rna, replication, transcription, translation dna structure, packaging, nucleosome search for genetic material: griffith, avery, hershey-chase rna world dna replication transcription and processing genetic code and translation lac operon, regulation of gene expression human genome project, dna fingerprinting" style="--h:112" aria-label="Open Molecular Basis of Inheritance PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
+        <span class="info">
+          <span class="num">12th Chapter 05</span>
+          <span class="title">Molecular Basis of Inheritance</span>
+          <span class="sub">DNA, RNA, Replication, Transcription, Translation</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <button class="chapter" type="button" data-cls="12" data-n="106" data-search="evolution origin of life, darwin, hardy-weinberg, human evolution origin of life, miller-urey experiment evidences for evolution: fossils, comparative anatomy, molecular adaptive radiation darwin's theory, natural selection mechanism of evolution, mutation, genetic drift hardy-weinberg principle a brief account of evolution, human evolution" style="--h:135" aria-label="Open Evolution PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
+        <span class="info">
+          <span class="num">12th Chapter 06</span>
+          <span class="title">Evolution</span>
+          <span class="sub">Origin of Life, Darwin, Hardy-Weinberg, Human Evolution</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <button class="chapter" type="button" data-cls="12" data-n="107" data-search="human health and disease pathogens, immunity, aids, cancer, drugs common diseases: typhoid, pneumonia, malaria, amoebiasis, ringworm innate and acquired immunity antibodies, b and t cells, vaccination allergies, autoimmunity, immune system organs aids, hiv cancer adolescence, drug and alcohol abuse" style="--h:158" aria-label="Open Human Health and Disease PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
+        <span class="info">
+          <span class="num">12th Chapter 07</span>
+          <span class="title">Human Health and Disease</span>
+          <span class="sub">Pathogens, Immunity, AIDS, Cancer, Drugs</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <button class="chapter" type="button" data-cls="12" data-n="108" data-search="microbes in human welfare household and industrial products, sewage, biogas, biocontrol microbes in household products industrial products: antibiotics, enzymes, bioactive molecules sewage treatment biogas production biocontrol agents and biofertilisers" style="--h:181" aria-label="Open Microbes in Human Welfare PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
+        <span class="info">
+          <span class="num">12th Chapter 08</span>
+          <span class="title">Microbes in Human Welfare</span>
+          <span class="sub">Household &amp; Industrial Products, Sewage, Biogas, Biocontrol</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <button class="chapter" type="button" data-cls="12" data-n="109" data-search="biotechnology: principles and processes recombinant dna, restriction enzymes, pcr, vectors principles of biotechnology restriction enzymes, vectors, plasmids tools of recombinant dna technology processes: isolation, cutting, ligation, transformation pcr and gel electrophoresis bioreactors and downstream processing" style="--h:204" aria-label="Open Biotechnology: Principles and Processes PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
+        <span class="info">
+          <span class="num">12th Chapter 09</span>
+          <span class="title">Biotechnology: Principles and Processes</span>
+          <span class="sub">Recombinant DNA, Restriction Enzymes, PCR, Vectors</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <button class="chapter" type="button" data-cls="12" data-n="110" data-search="biotechnology and its applications bt crops, gene therapy, transgenic animals, ethics biotechnology in agriculture: bt cotton, rnai, gm crops biotechnology in medicine: insulin, gene therapy, molecular diagnosis transgenic animals ethical issues, biopiracy, patents" style="--h:227" aria-label="Open Biotechnology and its Applications PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
+        <span class="info">
+          <span class="num">12th Chapter 10</span>
+          <span class="title">Biotechnology and its Applications</span>
+          <span class="sub">Bt Crops, Gene Therapy, Transgenic Animals, Ethics</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <button class="chapter" type="button" data-cls="12" data-n="111" data-search="organisms and populations adaptations, population attributes, interactions organism and its environment, habitat, niche responses to abiotic factors, adaptations population attributes, growth models, age pyramid population interactions: predation, competition, parasitism, mutualism, commensalism" style="--h:250" aria-label="Open Organisms and Populations PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
+        <span class="info">
+          <span class="num">12th Chapter 11</span>
+          <span class="title">Organisms and Populations</span>
+          <span class="sub">Adaptations, Population Attributes, Interactions</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <button class="chapter" type="button" data-cls="12" data-n="112" data-search="ecosystem structure, productivity, decomposition, energy flow, pyramids ecosystem structure and function productivity: gpp, npp decomposition energy flow, food chain, trophic levels ecological pyramids ecological succession, nutrient cycling ecosystem services" style="--h:273" aria-label="Open Ecosystem PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
+        <span class="info">
+          <span class="num">12th Chapter 12</span>
+          <span class="title">Ecosystem</span>
+          <span class="sub">Structure, Productivity, Decomposition, Energy Flow, Pyramids</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <button class="chapter" type="button" data-cls="12" data-n="113" data-search="biodiversity and conservation diversity, loss, in-situ and ex-situ conservation biodiversity: genetic, species, ecological patterns of biodiversity, species-area relationship loss of biodiversity: evil quartet in-situ and ex-situ conservation, hotspots biosphere reserves, national parks, sanctuaries" style="--h:296" aria-label="Open Biodiversity and Conservation PDF">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
+        <span class="info">
+          <span class="num">12th Chapter 13</span>
+          <span class="title">Biodiversity and Conservation</span>
+          <span class="sub">Diversity, Loss, In-situ &amp; Ex-situ Conservation</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
     </div>
     <div class="empty" id="empty"><strong>No chapter found</strong>Try a different word.</div>
   </section>
@@ -1043,26 +1311,28 @@
   <!-- ===== Ask AI ===== -->
   <section class="view" id="view-ai" aria-label="Ask AI" hidden>
     <div class="ai-head">
-      <div class="ai-title">
-        <div class="ai-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></div>
-        <div><b>Chemistry AI</b><small id="aiStatus"><i></i>Not set up</small></div>
+      <button class="gbtn" id="aiBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <div class="gtitle">
+        <div class="gt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a1 1 0 011 1v8a1 1 0 01-1 1H9l-4 3.5V14H4a1 1 0 01-1-1V5a1 1 0 011-1z"/><path d="M20 8.5V19l-3.2-2.6H10"/></svg><span>Chemistry AI</span></div>
       </div>
       <div class="ai-actions">
-        <button class="icon-btn" id="aiClear" type="button" aria-label="Clear chat"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg></button>
-        <button class="icon-btn" id="aiSettings" type="button" aria-label="AI settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3h0a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5h0a1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8v0a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
+        <button class="gbtn" id="aiSettings" type="button" aria-label="AI settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></button>
+        <button class="gbtn" id="aiClear" type="button" aria-label="Nayi chat"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5M12 7.5V12l3 2"/></svg></button>
       </div>
     </div>
-    <div class="ai-scope"><span>Chapter</span>
-      <select class="select" id="aiChapter" aria-label="Limit answers to a chapter"><option value="">All 51 chapters</option><optgroup label="New NCERT &middot; Class 11"><option value="1">New 01 &middot; Some Basic Concepts of Chemistry</option><option value="2">New 02 &middot; Structure of Atom</option><option value="3">New 03 &middot; Classification of Elements and Periodicity in Properties</option><option value="4">New 04 &middot; Chemical Bonding and Molecular Structure</option><option value="5">New 05 &middot; Thermodynamics</option><option value="6">New 06 &middot; Equilibrium</option><option value="7">New 07 &middot; Redox Reactions</option><option value="8">New 08 &middot; Organic Chemistry: Some Basic Principles and Techniques</option><option value="9">New 09 &middot; Hydrocarbons</option></optgroup><optgroup label="New NCERT &middot; Class 12"><option value="10">New 10 &middot; Solutions</option><option value="11">New 11 &middot; Electrochemistry</option><option value="12">New 12 &middot; Chemical Kinetics</option><option value="13">New 13 &middot; The d- and f-Block Elements</option><option value="14">New 14 &middot; Coordination Compounds</option><option value="15">New 15 &middot; Haloalkanes and Haloarenes</option><option value="16">New 16 &middot; Alcohols, Phenols and Ethers</option><option value="17">New 17 &middot; Aldehydes, Ketones and Carboxylic Acids</option><option value="18">New 18 &middot; Amines</option><option value="19">New 19 &middot; Biomolecules</option></optgroup><optgroup label="New NCERT &middot; Lab Manual"><option value="20">New 20 &middot; Experimental Chemistry (Class 11)</option><option value="21">New 21 &middot; Experimental Chemistry (Class 12)</option></optgroup><optgroup label="Old NCERT &middot; Class 11"><option value="101">Old 01 &middot; Some Basic Concepts of Chemistry</option><option value="102">Old 02 &middot; Structure of Atom</option><option value="103">Old 03 &middot; Classification of Elements and Periodicity in Properties</option><option value="104">Old 04 &middot; Chemical Bonding and Molecular Structure</option><option value="105">Old 05 &middot; States of Matter</option><option value="106">Old 06 &middot; Thermodynamics</option><option value="107">Old 07 &middot; Equilibrium</option><option value="108">Old 08 &middot; Redox Reactions</option><option value="109">Old 09 &middot; Hydrogen</option><option value="110">Old 10 &middot; The s-Block Elements</option><option value="111">Old 11 &middot; The p-Block Elements (Group 13 and 14)</option><option value="112">Old 12 &middot; Organic Chemistry: Some Basic Principles and Techniques</option><option value="113">Old 13 &middot; Hydrocarbons</option><option value="114">Old 14 &middot; Environmental Chemistry</option></optgroup><optgroup label="Old NCERT &middot; Class 12"><option value="115">Old 15 &middot; The Solid State</option><option value="116">Old 16 &middot; Solutions</option><option value="117">Old 17 &middot; Electrochemistry</option><option value="118">Old 18 &middot; Chemical Kinetics</option><option value="119">Old 19 &middot; Surface Chemistry</option><option value="120">Old 20 &middot; General Principles and Processes of Isolation of Elements</option><option value="121">Old 21 &middot; The p-Block Elements (Group 15 to 18)</option><option value="122">Old 22 &middot; The d- and f-Block Elements</option><option value="123">Old 23 &middot; Coordination Compounds</option><option value="124">Old 24 &middot; Haloalkanes and Haloarenes</option><option value="125">Old 25 &middot; Alcohols, Phenols and Ethers</option><option value="126">Old 26 &middot; Aldehydes, Ketones and Carboxylic Acids</option><option value="127">Old 27 &middot; Amines</option><option value="128">Old 28 &middot; Biomolecules</option><option value="129">Old 29 &middot; Polymers</option><option value="130">Old 30 &middot; Chemistry in Everyday Life</option></optgroup></select>
+    <div class="ai-scope"><span>Chapter</span><button class="gpill" id="aiStatus" type="button" aria-label="Online ya offline model chuno"><i></i><span>Not set up</span></button>
+      <button class="chapbtn" id="aiChapBtn" type="button" aria-label="Chapter chuno"><span class="keep" id="aiChapTxt">All 51 chapters</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><select id="aiChapter" hidden aria-hidden="true"></select>
     </div>
     <div class="chat" id="chat" aria-live="polite"></div>
     <form class="composer" id="composer" autocomplete="off">
       <div class="aprev" id="aiPrev" hidden></div>
       <div class="composer-in">
-        <button class="attach" id="aiAttach" type="button" aria-label="Photo jodo"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="attach" id="aiAttach" type="button" aria-label="Camera, Gallery ya File jodo"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
         <input type="file" id="aiFile" accept="image/*" hidden>
-        <textarea id="aiInput" rows="1" placeholder="Apna sawal likho…" aria-label="Your question"></textarea>
-        <button class="send" id="aiSend" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <input type="file" id="aiCam" accept="image/*" capture="environment" hidden>
+        <input type="file" id="aiDoc" accept=".pdf,.txt,application/pdf,text/plain,image/*" hidden>
+        <textarea id="aiInput" rows="1" placeholder="Type prompt…" aria-label="Your question"></textarea>
+        <button class="send" id="aiSend" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M3.4 20.4l17.4-8.4L3.4 3.6 3.3 10l12.5 2-12.5 2z"/></svg></button>
       </div>
     </form>
   </section>
@@ -1111,24 +1381,37 @@
 </nav>
 
 
+<div class="sheet-bg" id="pick" hidden><div class="sheet pk" role="dialog" aria-modal="true"><h3 id="pkTitle"></h3><div id="pkList"></div></div></div>
+
 <div class="sheet-bg" id="sheet" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-label="AI settings">
     <h3>AI Settings</h3>
-    <p class="hint">Online mein Gemini use hoga, offline mein phone par chalne wala Gemma. Key sirf is phone mein save hoti hai, kisi file mein nahi.</p>
-    <div class="row"><label for="setMode">Mode</label>
-      <select class="select" id="setMode"><option value="auto">Auto (online &rarr; Gemini, offline &rarr; Gemma)</option><option value="gemini">Only Gemini (online)</option><option value="device">Only on-device Gemma</option></select></div>
-    <div class="row"><label for="setKey">Gemini API key</label>
-      <div class="pw"><input class="field" id="setKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…">
-      <button class="btn2" id="showKey" type="button">Show</button></div></div>
-    <div class="box">
-      <h4>On-device Gemma 3 1B (offline)</h4>
-      <p class="hint" id="gemmaHint" style="margin:0">Model file (.task, ~528 MB) <b>models/gemma3-1b-it-int4.task</b> mein rakho, ya neeche se file chuno. Phone browser ko WebGPU support chahiye.</p>
-      <div class="btn-row">
-        <button class="btn2" id="loadGemma" type="button">Load from models/ folder</button>
-        <button class="btn2" id="pickGemma" type="button">Choose file&hellip;</button>
+    <div class="sec">
+      <h4>&#127760; Online AI model</h4>
+      <p class="hint" style="margin:2px 0 0">Internet ho to Google Gemini jawab dega (tez aur sahi). Key sirf is phone mein save hoti hai.</p>
+      <div class="row"><label>Mode</label>
+        <button class="chapbtn wide" id="setModeBtn" type="button"><span id="setModeTxt"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <select id="setMode" hidden aria-hidden="true"><option value="auto">Auto (online &rarr; Gemini, offline &rarr; phone AI)</option><option value="gemini">Only Gemini (online)</option><option value="device">Only offline (phone AI)</option></select></div>
+      <div class="row"><label for="setKey">Gemini API key</label>
+        <div class="pw"><input class="field" id="setKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…">
+        <button class="btn2" id="showKey" type="button">Show</button></div>
+        <a class="keylink" id="aiStudioLink" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">&#128273; Free Gemini API key yahan se lo (Google AI Studio) &rarr;</a></div>
+    </div>
+    <div class="sec">
+      <h4>&#128241; Offline AI model</h4>
+      <p class="hint" id="gemmaHint" style="margin:2px 0 0">Ek baar download karo, phir internet ke bina chalega. Apne phone ki RAM ke hisaab se model chuno.</p>
+      <div class="ramnote" id="ramNote"></div>
+      <div id="offList"></div>
+      <div class="gdl" id="gdl" hidden>
+        <div class="gdl-bar"><i id="gdlBar"></i></div>
+        <div class="gdl-txt" id="gdlTxt"></div>
+      </div>
+      <div class="status" id="gemmaStatus">Not loaded</div>
+      <div class="btn-row adv">
+        <button class="btn2" id="loadGemma" type="button" hidden>Load from models/ folder</button>
+        <button class="btn2" id="pickGemma" type="button">Ya model file chuno&hellip;</button>
       </div>
       <input type="file" id="gemmaFile" accept=".task,.bin,.litertlm" hidden>
-      <div class="status" id="gemmaStatus">Not loaded</div>
     </div>
     <div class="sheet-actions"><button class="btn ghost" id="sheetClose" type="button">Close</button><button class="btn" id="sheetSave" type="button">Save</button></div>
   </div>
@@ -1146,7 +1429,8 @@
   <div class="dr-sep"></div>
   <button class="dr-item" data-act="ai" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/></svg>Ask AI</button>
   <button class="dr-item" data-act="mentor" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg>Meet Your Mentor</button>
-  <button class="dr-item" data-act="contact" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" style="fill:currentColor"/></svg><span>Contact Us<small>Jald aa raha hai</small></span></button>
+  <button class="dr-item" data-act="update" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Check for Update<small id="drVer">App version</small></span></button>
+  <button class="dr-item" data-act="contact" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" style="fill:currentColor"/></svg><span>Contact Us<small>Contact details</small></span></button>
 </aside>
 
 <div class="sheet-bg" id="labBg" hidden>
@@ -1168,6 +1452,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="knowledge.js"></script>
+<script src="pyq-index.js"></script>
+<script src="remote-pdfs.js"></script>
 <script src="figures.js"></script>
 <script>
   /* PDF files: new NCERT = pdfs/new-NN-*.pdf, old NCERT = pdfs/old-NN-*.pdf (arrange.py makes these from files named N01..N19 / O01..O30). */
@@ -1230,7 +1516,9 @@
     toastEl.textContent = msg; toastEl.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
   }
-  window.__toast = toast; window.__CHAPTERS = CHAPTERS;
+  /* 12th chapters are stored as 101..110 so they never clash with 11th numbers */
+  function chLabel(n) { return n > 100 ? '12th Ch ' + (n - 100 < 10 ? '0' : '') + (n - 100) : 'Ch ' + (n < 10 ? '0' + n : n); }
+  window.__toast = toast; window.__CHAPTERS = CHAPTERS; window.__chLabel = chLabel;
 
   /* Experimental Chemistry lab manuals: the card opens a list of units, each unit is its own PDF */
   var LAB = { 20: { cl: 11, title: 'Experimental Chemistry (Class 11)', units: ["Introduction", "Basic Laboratory Techniques", "Purification and Criteria of Purity", "Chemical Equilibrium", "pH and pH Change in Aqueous Solutions", "Titrimetric Analysis", "Systematic Qualitative Analysis"] },
@@ -1344,9 +1632,9 @@
 
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  var saved = load('chem_ai_settings', {});
+  var saved = load('skc_ai_settings', {});
   for (var k in saved) if (saved.hasOwnProperty(k)) S[k] = saved[k];
-  history = load('chem_ai_chat', []);
+  history = load('skc_ai_chat', []);
 
   /* ---------- retrieval (BM25) ---------- */
   var STOP = {}; ('the is are was and for with that this from what how why which when your you of in on to a an it as at by be or can do does ka ki ke hai hain kya kaise kyun ko se me mein par aur ya ye wo iska uska batao bataiye samjhao explain').split(' ').forEach(function (w) { STOP[w] = 1; });
@@ -1651,13 +1939,14 @@
     el.appendChild(m);
   }
   function welcome() {
-    var el = addMsg('ai', 'Namaste! Main tumhara **Chemistry AI** hun. Kisi bhi chapter, topic, concept ya question ke bare mein pucho — main step by step samjhaunga.');
-    var wrap = document.createElement('div'); wrap.className = 'suggest'; wrap.id = 'suggest';
-    ['Mole concept step by step samjhao', 'SN1 aur SN2 mein difference', 'Hybridisation aur molecular shapes', 'Le Chatelier principle samjhao'].forEach(function (t) {
+    var w = document.createElement('div'); w.className = 'gempty'; w.id = 'suggest';
+    w.innerHTML = '<h2>Chemistry AI</h2><p>Chemistry for NEET ke kisi bhi chapter, topic ya question ke baare mein pucho. Main step by step samjhaunga.</p>';
+    var wrap = document.createElement('div'); wrap.className = 'suggest';
+    ['Mole concept step by step samjhao', 'SN1 aur SN2 mein difference', 'Hybridisation aur molecular shapes', "Le Chatelier principle samjhao"].forEach(function (t) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = t;
       b.addEventListener('click', function () { input.value = t; ask(); }); wrap.appendChild(b);
     });
-    chatEl.appendChild(wrap);
+    w.appendChild(wrap); chatEl.appendChild(w);
   }
   function renderAll() {
     chatEl.innerHTML = '';
@@ -1668,12 +1957,12 @@
   /* ---------- status ---------- */
   function updateStatus() {
     var online = navigator.onLine !== false, txt, on = false;
-    if (S.mode === 'device') { txt = llm ? 'On-device Gemma · ready' : 'On-device Gemma · not loaded'; on = !!llm; }
+    if (S.mode === 'device') { txt = llm ? 'Offline AI · ready' : 'Offline AI · not loaded'; on = !!llm; }
     else if (S.mode === 'gemini') { txt = S.key ? (online ? 'Gemini · online' : 'Gemini · no internet') : 'Add your Gemini key in settings'; on = !!S.key && online; }
     else if (S.key && online) { txt = 'Gemini · online'; on = true; }
-    else if (llm) { txt = 'On-device Gemma · offline'; on = true; }
-    else { txt = S.key ? 'Offline · load Gemma in settings' : 'Not set up · open settings'; }
-    statusEl.innerHTML = '<i></i>'; statusEl.appendChild(document.createTextNode(txt));
+    else if (llm) { txt = 'Offline AI · ready'; on = true; }
+    else { txt = S.key ? 'Offline · download AI in settings' : 'Not set up · open settings'; }
+    statusEl.innerHTML = '<i></i><span></span>'; statusEl.lastChild.textContent = txt;
     statusEl.className = on ? 'on' : '';
   }
   window.addEventListener('online', updateStatus); window.addEventListener('offline', updateStatus);
@@ -2300,7 +2589,8 @@
       }
       var EDG = []; (function () { var c = [], i, j; for (i = -1; i <= 1; i += 2) for (j = -1; j <= 1; j += 2) { EDG.push([[-1, i, j], [1, i, j]]); EDG.push([[i, -1, j], [i, 1, j]]); EDG.push([[i, j, -1], [i, j, 1]]); } })();
       play({
-        step: function (dt) { yaw += dt * P.spin; },
+        reset: function () { Mn = 0; },
+        step: function (dt) { Mn += dt * P.sp * 1.2; },
         draw: function () {
           var L = Math.round(P.L), inf = INFO[L - 1], S = 0.62, items = [], rmax = L === 1 ? 1 : (L === 2 ? Math.sqrt(3) : Math.SQRT2), rr = P.Sz * (L === 1 ? 1 : (L === 2 ? 1 : 1)) * 0.5, cols = { c: '#38bdf8', b: '#f97316', f: '#4ade80' };
           var full = L === 1 ? 1 : (L === 2 ? Math.sqrt(3) / 2 : Math.SQRT1_2); var rad = P.Sz * full;
@@ -2664,7 +2954,19 @@
   var pend = null;
   function attReset() { pend = null; var p = $('aiPrev'); if (p) { p.hidden = true; p.innerHTML = ''; } var fi = $('aiFile'); if (fi) fi.value = ''; }
   function attLoad(file) {
-    if (!file || !/^image\//.test(file.type)) return;
+    if (!file) return;
+    var isPdf = /pdf$/i.test(file.type) || /\.pdf$/i.test(file.name || ''), isTxt = /^text\//.test(file.type) || /\.txt$/i.test(file.name || '');
+    if (isPdf || isTxt) {
+      if (file.size > 12 * 1048576) { toast('File 12 MB se badi hai'); return; }
+      var r2 = new FileReader();
+      r2.onload = function () {
+        var d = String(r2.result).split(',')[1] || ''; pend = { mime: isPdf ? 'application/pdf' : 'text/plain', data: d, url: '', name: file.name };
+        var p = $('aiPrev'); p.innerHTML = '<span style="font-size:22px">\ud83d\udcc4</span><span></span><button type="button" aria-label="Hatao">\u2715</button>'; p.children[1].textContent = (file.name || 'File') + ' ready. Ab sawal likho.'; p.hidden = false;
+        p.querySelector('button').onclick = attReset; input.focus();
+      };
+      r2.readAsDataURL(file); return;
+    }
+    if (!/^image\//.test(file.type)) { toast('Sirf image, PDF ya text file'); return; }
     var rd = new FileReader();
     rd.onload = function () {
       var im = new Image();
@@ -2686,7 +2988,7 @@
     if (e instanceof GErr) {
       if (isKeyErr(e)) return (e.status === 400 ? 'Gemini API key galat lag rahi hai. Settings mein dobara check karo.' : 'Gemini ne is key ko allow nahi kiya (' + e.status + '). Key sahi hai? Naya key aistudio.google.com/apikey se banao (AIza... se shuru hota hai).') + (e.msg ? '\n\nGoogle ka message: ' + e.msg.slice(0, 220) : '');
       if (e.status === 429) return 'Gemini ki free limit abhi poori ho gayi hai. Thodi der baad try karo.';
-      if (e.status === 503 || e.status === 500) return 'Gemini abhi busy hai. Thodi der baad try karo.';
+      if (e.status === 503 || e.status === 500) return 'Gemini ke server par abhi bahut load hai (error ' + e.status + '). Isme app ya aapki key ki galti nahi hai. App ne apne aap 2 baar try kar liya; 1-2 minute baad dobara bhejo, ya Settings mein Gemma (offline) chuno.';
       return 'Gemini se jawab nahi aaya' + (e.status ? ' (' + e.status + ')' : '') + (e.msg ? ': ' + e.msg : '') + '.';
     }
     return 'Internet ya Gemini se connect nahi ho paya.';
@@ -2698,7 +3000,7 @@
   async function modelChain() {
     if (isVertexKey()) return VERTEX_MODELS;
     if (chainMem && Date.now() - chainMem.t < 6 * 3600e3) return chainMem.list;
-    var list = [], cached = load('chem_ai_models', null);
+    var list = [], cached = load('skc_ai_models', null);
     if (cached && cached.list && Date.now() - cached.t < 24 * 3600e3) list = cached.list;
     else {
       var res = null;
@@ -2711,7 +3013,7 @@
         });
         found.sort(function (x, y) { return y.k.v - x.k.v || x.k.lite - y.k.lite || x.k.pre - y.k.pre; });
         list = found.slice(0, 3).map(function (x) { return x.n; });
-        if (list.length) save('chem_ai_models', { t: Date.now(), list: list });
+        if (list.length) save('skc_ai_models', { t: Date.now(), list: list });
       } else if (res) {
         var msg = ''; try { var jj = await res.json(); msg = jj.error && jj.error.message || ''; } catch (e) {}
         if (res.status === 400 || res.status === 401 || res.status === 403) throw new GErr(res.status, msg);
@@ -2733,14 +3035,14 @@
       if (kind === 'vertex') return ['https://aiplatform.googleapis.com/v1/publishers/google/models/' + enc(model) + (gen ? ':generateContent?key=' : ':streamGenerateContent?alt=sse&key=') + enc(S.key), json];
       return [gl, { 'Content-Type': 'application/json', 'x-goog-api-key': S.key }];
     }
-    var aq = isVertexKey(), kinds = aq ? ['bearer', 'query', 'vertex'] : ['header'], mem = load('chem_ai_auth', null);
+    var aq = isVertexKey(), kinds = aq ? ['bearer', 'query', 'vertex'] : ['header'], mem = load('skc_ai_auth', null);
     if (aq && mem && kinds.indexOf(mem) > -1) kinds = [mem].concat(kinds.filter(function (k) { return k !== mem; }));
     var lastRes = null, lastErr = null;
     for (var i = 0; i < kinds.length; i++) {
       try {
         var r = req(kinds[i]), res = await fetch(r[0], { method: 'POST', headers: r[1], body: body });
         if (res.status === 401 || res.status === 403) { lastRes = res; continue; }
-        if (aq && res.ok) save('chem_ai_auth', kinds[i]);
+        if (aq && res.ok) save('skc_ai_auth', kinds[i]);
         return res;
       } catch (e) { lastErr = e; }
     }
@@ -2760,7 +3062,7 @@
     var long = wantsFig(q) || wantsSim(q) || wantsImgGen(q) || /diagram|table|column|flowchart|draw|banao|sketch/.test(t);
     var live = /latest|today|aaj|current|news|result|cutoff|cut off|kab hai|date|exam date|admit card|notification|202[5-9]|syllabus|rank|price|live|abhi|recent/.test(t);
     var lvl = heavy ? 'deep' : (quick ? 'quick' : 'mid');
-    return { lvl: lvl, level: lvl === 'deep' ? 'medium' : (lvl === 'quick' ? 'minimal' : 'low'), budget: lvl === 'deep' ? 6000 : (lvl === 'quick' ? 0 : 1024), maxTok: (long ? 8192 : 3072) + (lvl === 'deep' ? 6000 : (lvl === 'quick' ? 0 : 1024)), search: live, to: lvl === 'deep' ? 70000 : 30000 };
+    return { lvl: lvl, level: lvl === 'deep' ? 'medium' : (lvl === 'quick' ? 'minimal' : 'low'), budget: lvl === 'deep' ? 6000 : (lvl === 'quick' ? 0 : 1024), maxTok: (long ? 8192 : 3072) + (lvl === 'deep' ? 6000 : (lvl === 'quick' ? 0 : 1024)), search: live, to: lvl === 'deep' ? 45000 : (lvl === 'quick' ? 8000 : 14000) };
   }
   function withTimeout(p, ms) {
     return new Promise(function (ok, no) {
@@ -2768,7 +3070,8 @@
       p.then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); no(e); });
     });
   }
-  async function callModel(model, sys, msgs, onText, opt) {
+  async function callModel1(model, sys, msgs, onText, opt) {
+    var fin = '';
     opt = opt || { lvl: 'mid', level: 'low', budget: 1024, maxTok: 7000, search: true, to: 35000 };
     function mk(search, think) {
       var o = {
@@ -2784,32 +3087,54 @@
     if (!res.ok && (res.status === 400 || res.status === 403 || res.status === 429)) { try { var res2 = res.status === 400 ? await withTimeout(postAuth(model, mk(opt.search, false)), opt.to) : await withTimeout(postAuth(model, mk(false, true)), opt.to); if (!res2.ok) res2 = await withTimeout(postAuth(model, mk(false, false)), opt.to); if (res2.ok) res = res2; } catch (e) {} }
     if (!res.ok) { var msg = ''; try { var j = await res.json(); msg = j.error && j.error.message || ''; } catch (e) {} throw new GErr(res.status, msg); }
     var full = '';
-    if (!res.body || !res.body.getReader) { var jj = await res.text(); try { JSON.parse(jj).forEach(function (x) { full += gemParts(x); }); } catch (e) {} if (full) onText(full); }
+    if (!res.body || !res.body.getReader) { var jj = await res.text(); try { JSON.parse(jj).forEach(function (x) { full += gemParts(x); }); } catch (e) {} if (full) { onText(full); fin = 'STOP'; } }
     else {
       var reader = res.body.getReader(), dec = new TextDecoder(), buf = '';
       for (;;) {
-        var r; try { r = await withTimeout(reader.read(), opt.to + 15000); } catch (te) { try { reader.cancel(); } catch (x) {} if (full) break; throw te; } if (r.done) break;
+        var r; try { r = await withTimeout(reader.read(), opt.to + 15000); } catch (te) { try { reader.cancel(); } catch (x) {} if (full) { fin = 'CUT'; break; } throw te; } if (r.done) break;
         buf += dec.decode(r.value, { stream: true });
         var i;
         while ((i = buf.indexOf('\n')) > -1) {
           var line = buf.slice(0, i).replace(/\r$/, '').trim(); buf = buf.slice(i + 1);
           if (line.indexOf('data:') !== 0) continue;
           var d = line.slice(5).trim(); if (!d || d === '[DONE]') continue;
-          try { var t = gemParts(JSON.parse(d)); if (t) { full += t; onText(full); } } catch (e) {}
+          try { var jx = JSON.parse(d), t = gemParts(jx), c0 = jx && jx.candidates && jx.candidates[0]; if (c0 && c0.finishReason) fin = c0.finishReason; if (t) { full += t; onText(full); } } catch (e) {}
         }
       }
     }
     if (!full) throw new GErr(0, 'Khaali jawab aaya.');
+    return { t: full, fin: fin };
+  }
+  function looksCut(t){ var L = String(t).trim().split('\n').pop().trim(); if(!L) return false; return (/^(#{1,4}\s|\*\*|\d+\.\s)/.test(L) && L.length < 90 && !/[.!?\u0964)]\s*$/.test(L.replace(/\([^)]*\)\s*$/, ''))) || /[:=,(\-\u2013\u2014]$/.test(L) || /^-{3,}$/.test(L) || /\(Total\s*=\s*\d+\)\**$/.test(L); }
+  async function callModel(model, sys, msgs, onText, opt) {
+    var r = await callModel1(model, sys, msgs, onText, opt), full = r.t, n = 0;
+    while ((r.fin !== 'STOP' || looksCut(full)) && n++ < 3) {
+      var base = full, sp = /\s$/.test(base) ? '' : ' ';
+      try { r = await callModel1(model, sys, msgs.concat([{ role: 'ai', text: base }, { role: 'user', text: 'Tumhara pichla jawab beech mein ruk gaya. Bilkul wahin se aage likho jahan ruke the. Pehle ka hissa dobara mat likho. Agar jawab pehle hi poora ho chuka hai to sirf DONE likho.' }]), function (t) { onText(base + sp + t); }, opt); }
+      catch (e) { break; }
+      if (/^\s*DONE\W*$/.test(r.t)) break;
+      full = base + sp + r.t;
+    }
     return full;
   }
   async function askGemini(sys, msgs, onText, opt) {
+    try { return await askGemini1(sys, msgs, onText, opt); }
+    catch (e) { if (e instanceof GErr && (e.status === 503 || e.status === 500 || e.status === 429)) { await new Promise(function (ok) { setTimeout(ok, 2500); }); return await askGemini1(sys, msgs, onText, opt); } throw e; }
+  }
+  async function askGemini1(sys, msgs, onText, opt) {
     var models = await modelChain(), avail = models.filter(function (m) { return !(cool[m] > Date.now()); }), lastErr = null, tmo = 0;
     if (!avail.length) { cool = {}; avail = models; }
+    var lvl = opt && opt.lvl || 'mid';
+    function rank(m) { var lite = /lite/.test(m), pre = /preview|exp/.test(m), lat = /latest/.test(m);
+      if (lvl === 'deep') return (pre ? 3 : 0) + (lite ? 2 : 0) + (lat ? 0 : 0);
+      return (lite ? 0 : 1) + (pre ? 4 : 0) + (lat ? 0.5 : 0); }
+    avail = avail.slice().sort(function (a, b) { return rank(a) - rank(b); });
     for (var i = 0; i < avail.length; i++) {
       try { return { text: await callModel(avail[i], sys, msgs, onText, opt), model: avail[i] }; }
       catch (e) {
         lastErr = e;
         if (!(e instanceof GErr) || isKeyErr(e)) throw e;
+        if (e.timeout) cool[avail[i]] = Date.now() + 90000;
         if (e.timeout && ++tmo >= 2) throw e;          // network or key problem: other models will not help
         if (e.status === 429 || e.status === 503) cool[avail[i]] = Date.now() + 60000;
         chainMem = (e.status === 404 || e.status === 400) ? null : chainMem;
@@ -2823,16 +3148,18 @@
   function gSay(t, cls) { gStatus.textContent = t; gStatus.className = 'status' + (cls ? ' ' + cls : ''); }
   var G = null;
   try { if (window.Capacitor && window.Capacitor.isPluginAvailable && window.Capacitor.isPluginAvailable('Gemma')) G = window.Capacitor.Plugins.Gemma; } catch (e) { G = null; }
-  async function nativeLoad(pick) {
+  async function nativeLoad(pick, mid) {
+    mid = pick ? 'gemma' : (mid || activeId());
     if (pick) {
       gSay('File copy ho rahi hai… 0%');
       var h = await G.addListener('progress', function (p) { gSay('Model app mein copy ho raha hai… ' + p.pct + '% (sirf ek baar)'); });
       try { await G.pickModel(); } finally { h.remove(); }
     }
-    gSay('Gemma load ho raha hai… (kuch seconds)');
-    await G.load();
-    llm = { native: true };
-    gSay('Gemma ready ✓ (model app mein saved hai, dobara choose karne ki zarurat nahi)', 'ok'); updateStatus();
+    gSay(modelOf(mid).name + ' load ho raha hai… (kuch seconds)');
+    if (pick) lss2('skc_off_model', 'gemma');
+    await G.load({ id: mid });
+    llm = { native: true, id: mid };
+    gSay(modelOf(mid).name + ' ready ✓ (model app mein saved hai)', 'ok'); updateStatus(); if (window.__offRender) window.__offRender();
   }
   async function loadGemma(source) {
     if (G) return nativeLoad(source === 'pick');
@@ -2855,7 +3182,7 @@
   var ATOM = '(?:\\\\[a-zA-Z]+' + BR + '*|[A-Za-z0-9]+(?:[_^](?:' + BR + '|\\w))+|[_^](?:' + BR + '|\\w))';
   var RUN_RE = new RegExp(ATOM + '(?:[ \\t]?(?:' + ATOM + '|[=+\\-*/()|<>]|(?:[A-Za-z]|\\d+(?:\\.\\d+)?)(?![A-Za-z])))*', 'g');
   function fixMath(t) {
-    t = String(t || '').replace(/<\/?(?:start|end)_of_turn>/g, '').replace(/^\s*model\s*\n/, '');
+    t = String(t || '').replace(/<\/?(?:start|end)_of_turn>|<\|im_(?:start|end)\|>/g, '').replace(/^\s*model\s*\n/, '');
     var parts = [], last = 0, m, re = new RegExp(MATH_RE.source, 'g');
     while ((m = re.exec(t))) { parts.push([t.slice(last, m.index), 0]); parts.push([m[0], 1]); last = m.index + m[0].length; }
     parts.push([t.slice(last), 0]);
@@ -2865,11 +3192,13 @@
     }).join('').replace(/\\\\(?![a-zA-Z])/g, '\n');
   }
   async function askGemma(q, ctx, onText) {
-    var prompt = '<start_of_turn>user\n' + G_RULES + '\n\nCONTEXT:\n' + (ctx || '(none)') + '\n\nQuestion: ' + q + '<end_of_turn>\n<start_of_turn>model\n';
+    var body = '\n\nCONTEXT:\n' + (ctx || '(none)') + '\n\nQuestion: ' + q, chat = modelOf(activeId()).tpl === 'chatml';
+    var prompt = chat ? '<|im_start|>system\n' + G_RULES + '<|im_end|>\n<|im_start|>user\n' + body.trim() + '<|im_end|>\n<|im_start|>assistant\n'
+      : '<start_of_turn>user\n' + G_RULES + body + '<end_of_turn>\n<start_of_turn>model\n';
     var full = '';
-    if (llm.native) { var r = await G.generate({ prompt: prompt }); full = fixMath(String(r.text || '').replace(/<end_of_turn>[\s\S]*$/, '').trim()); onText(full); return full; }
-    await llm.generateResponse(prompt, function (part, done) { full += part; onText(fixMath(full.replace(/<end_of_turn>[\s\S]*$/, ''))); });
-    return fixMath(full.replace(/<end_of_turn>[\s\S]*$/, '').trim());
+    if (llm.native) { var r = await G.generate({ prompt: prompt }); full = fixMath(String(r.text || '').replace(/<(?:end_of_turn|\|im_end\|)>[\s\S]*$/, '').trim()); onText(full); return full; }
+    await llm.generateResponse(prompt, function (part, done) { full += part; onText(fixMath(full.replace(/<(?:end_of_turn|\|im_end\|)>[\s\S]*$/, ''))); });
+    return fixMath(full.replace(/<(?:end_of_turn|\|im_end\|)>[\s\S]*$/, '').trim());
   }
 
   /* ---------- main flow ---------- */
@@ -2890,22 +3219,181 @@
       try { console.error(e); } catch (x) {}
     }
   }
+  /* ===== NEET PYQ (biology): chapter / year se purane sawal, offline ===== */
+  var PQ = window.PYQ_IDX || null, PQIMG = null;
+  var PQ_OF = { 1: ['living_world'], 2: ['classification'], 3: ['plant_kingdom'], 4: ['animal_kingdom'], 5: ['morphology_plants'], 6: ['anatomy_plants'], 7: ['structural_animals'], 8: ['cell'], 9: ['biomolecules'], 10: ['cell_cycle'], 11: ['photosynthesis'], 12: ['respiration_plants'], 13: ['plant_growth'], 14: ['breathing'], 15: ['body_fluids'], 16: ['excretion'], 17: ['locomotion'], 18: ['neural_control'], 19: ['chemical_coordination'], 101: ['sexual_repro_plants'], 102: ['human_repro'], 103: ['repro_health'], 104: ['genetics'], 105: ['molecular_basis'], 106: ['evolution'], 107: ['human_health'], 108: ['microbes'], 109: ['biotech_principles'], 110: ['biotech_applications'], 111: ['organisms_populations'], 112: ['ecosystem'], 113: ['biodiversity'] };
+  var PQ_STOP = new Set('the and for with this that kya hai hain mein se ka ki ke ko ne par aur jo konsa konse kaun kaise sawal sawaal question questions paper neet pyq batao bata dikhao dikha bhejo bhej aaya aaye aayi wala wale wali which what from are was chapter topic liye list sabhi saare sare all show give physics gaya gaye tha thi the pucha puchha puche kitne kitna ab tak abhi pehle pichle previous year years'.split(' '));
+  function pqTok(t) { return (String(t).toLowerCase().match(/[a-z0-9]+/g) || []).filter(function (w) { return w.length > 2 && !PQ_STOP.has(w) && !/^20\d\d$/.test(w); }); }
+  function pqNorm(t) { return String(t).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function pqChapters(text) {
+    var q = pqTok(text); if (!q.length) return []; var x = pqNorm(text), out = [];
+    Object.keys(PQ.chapters).forEach(function (id) {
+      var c = PQ.chapters[id], nmn = pqNorm(c[0]), nw = nmn.split(' '), as = new Set(pqTok(c[0] + ' ' + c[1])), sc = 0;
+      q.forEach(function (w) { if (as.has(w)) sc += (nw.indexOf(w) >= 0 || w.length >= 5) ? 2 : 1; });
+      if (sc && x.indexOf(nmn) >= 0) sc += 4;
+      if (sc) out.push({ id: id, sc: sc });
+    });
+    out.sort(function (a, b) { return b.sc - a.sc; });
+    if (!out.length) return [];
+    var top = out[0].sc; return out.filter(function (o) { return o.sc >= Math.max(2, top * 0.7); }).slice(0, 4).map(function (o) { return o.id; });
+  }
+  function pqPapers(t) {
+    var x = t.toLowerCase(), y = (x.match(/\b(20(?:1[1-9]|2[0-6]))\b/) || [])[1];
+    if (!y) { var m2 = x.match(/\b(?:neet|aipmt|pyq)\s?'?(1[1-9]|2[0-6])\b/); if (m2) y = '20' + m2[1]; }
+    if (!y) { if (/re-?\s?neet/.test(x)) return [0]; return null; }
+    var r = [];
+    PQ.papers.forEach(function (p, i) { if (p.t.indexOf(y) >= 0) r.push(i); });
+    if (!r.length) return null;
+    function pick(re) { var f = r.filter(function (i) { return re.test(PQ.papers[i].t.toLowerCase()); }); return f.length ? f : null; }
+    var f;
+    if (y === '2026') { if (/\bjune?\b|\bjun\b|re-?\s?neet/.test(x)) return [0]; if (/\bmay\b/.test(x)) return [1]; return r; }
+    if (/re-?\s?aipmt|re\s?-?\s?neet/.test(x) && (f = pick(/re-/))) return f;
+    if (/manipur/.test(x) && (f = pick(/manipur/))) return f;
+    if (/corona|covid/.test(x) && (f = pick(/corona/))) return f;
+    if (/odisha|orissa|karnataka/.test(x) && (f = pick(/odisha/))) return f;
+    if (/phase\s?-?\s?1|phase\s?-?\s?i\b|first phase/.test(x) && (f = pick(/phase 1/))) return f;
+    if (/phase\s?-?\s?2|phase\s?-?\s?ii\b|second phase/.test(x) && (f = pick(/phase 2/))) return f;
+    if (/prelim/.test(x) && (f = pick(/prelim/))) return f;
+    if (/\bmains?\b/.test(x) && (f = pick(/mains/))) return f;
+    return r;
+  }
+  function pqIntent(q) {
+    if (!PQ) return false;
+    var strong = /\b(pyq|pyqs|neet|aipmt|previous|pichh?le|puch+a|puch+e|pooch+a|pooch+e|kitne|20(1|2)\d)\b|\bq\s?\d+/i.test(q);
+    var qw = /\b(question|questions|sawal|sawaal|prashn|paper)\b/i.test(q);
+    var qn = /\bq\s?\d+/i.test(q) && /20(1|2)\d/.test(q);
+    if (!qn && !(strong && (qw || /\b(pyq|neet|aipmt|puch+a|puch+e|kitne)\b/i.test(q)))) return false;
+    if (/samjh|explain|derive|formula|proof|kyun|kaise|\bwhy\b|\bhow\b|solve|hal kar/i.test(q) && !/\b(pyq|neet|aipmt|pichh?le|previous|puch+a|puch+e|kitne|20(1|2)\d)\b/i.test(q)) return false;
+    return true;
+  }
+  var PQPAPER = {};
+  function pqLoadPaper(pi) {
+    if (!PQPAPER[pi]) PQPAPER[pi] = fetch('pyq/p' + pi + '.json').then(function (r) { if (!r.ok) throw new Error('pyq/p' + pi + '.json nahi mili'); return r.json(); }).then(function (j) { PQIMG = PQIMG || {}; for (var k in j) PQIMG[k] = j[k]; return j; }).catch(function (e) { PQPAPER[pi] = null; throw e; });
+    return PQPAPER[pi];
+  }
+  function pqLoadFor(list) {
+    var seen = {}, ps = []; list.forEach(function (pi) { if (!seen[pi]) { seen[pi] = 1; ps.push(pqLoadPaper(pi)); } });
+    return Promise.all(ps).then(function () { return PQIMG || {}; });
+  }
+  function pqBot(html) { var el = addMsg('ai', ''); el.innerHTML = html; scrollEnd(); return el; }
+  function pqHits(ids, papers) {
+    var res = []; (papers || PQ.papers.map(function (_, i) { return i; })).forEach(function (pi) { var m = PQ.papers[pi].q; Object.keys(m).forEach(function (n) { if (!ids || m[n].some(function (c) { return ids.indexOf(c) >= 0; })) res.push({ pi: pi, n: +n }); }); });
+    return res.sort(function (a, b) { return b.pi === a.pi ? a.n - b.n : a.pi - b.pi; });
+  }
+  async function pqShow(hits, off) {
+    var sl = hits.slice(off), data = await pqLoadFor(sl.map(function (h) { return h.pi; }));
+    sl.forEach(function (h) {
+      var d = data[h.pi + ':' + h.n]; if (!d) return;
+      var cn = PQ.papers[h.pi].q[h.n].map(function (c) { return PQ.chapters[c][0]; }).join(', ');
+      var el = pqBot('<div class="pyqh"><b>' + esc2(PQ.papers[h.pi].t) + '</b> · Q' + h.n + ' · ' + esc2(cn) + pqTopicLbl(h) + '</div><img class="qimg" alt="Q' + h.n + '" src="data:image/webp;base64,' + d.i + '"><div class="pyqb"><button data-a>✅ Answer</button><button data-e>💡 Samjhao</button></div>');
+      var a = el.querySelector('[data-a]'), e = el.querySelector('[data-e]');
+      a.onclick = function () { a.remove(); var t = !d.a ? 'Is sawal ki answer key yahan available nahi hai (bonus/dropped ya unclear).' : d.a === 'drop' ? 'Ye sawal NTA ne <b>drop</b> kiya tha (sabko marks mile).' : 'Sahi answer: <b>Option ' + d.a + '</b>' + (d.b ? ' (Option ' + d.b + ' bhi sahi maana gaya)' : ''); el.insertAdjacentHTML('beforeend', '<div class="pyqa">' + t + '</div>'); var ax = el.lastElementChild; if (ax) ax.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+      e.onclick = async function () {
+        if (!S.key) { el.insertAdjacentHTML('beforeend', '<div class="pyqa">Samjhane ke liye internet aur ⚙ Settings mein Gemini key chahiye.</div>'); return; }
+        e.remove(); var x = document.createElement('div'); x.className = 'pyqa'; x.textContent = 'Samjha raha hoon…'; el.appendChild(x); x.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        try {
+          var g = await askGemini(RULES, [{ role: 'user', text: 'Photo mein NEET ka ek biology sawal hai.' + ((d.a === 'drop' || !d.a) ? '' : ' NTA answer key ke mutabik sahi option: ' + d.a + '.') + ' Simple Hinglish mein step-by-step samjhao ki ye option kyun sahi hai, zaroori formula likho. Sahi option badalna mat.', img: { mime: 'image/webp', data: d.i } }], function (t) { x.innerHTML = md(t); }, thinkPlan('samjhao', true));
+          x.innerHTML = md(g.text);
+        } catch (er) { x.textContent = '⚠ ' + (er && er.message || 'Jawab nahi aaya'); }
+      };
+    });
+    var left = hits.length - off - sl.length;
+    if (left > 0) { var more = pqBot('<div class="pyqb"><button>➕ Aur dikhao (' + left + ' baaki)</button></div>'); more.querySelector('button').onclick = function () { more.remove(); pqShow(hits, off + 5); }; }
+  }
+  /* ===== topic-level PYQ (YDSE, Krebs cycle...) + "recent PYQ" suggestion ===== */
+  function pqTopics(text) {
+    var q = pqTok(text); if (!q.length || !PQ || !PQ.topics) return [];
+    if (!PQ._tw) { PQ._tw = {}; Object.keys(PQ.topics).forEach(function (id) { var t = PQ.topics[id]; new Set(pqTok(t[0] + ' ' + t[1])).forEach(function (w) { PQ._tw[w] = (PQ._tw[w] || 0) + 1; }); }); }
+    var out = [], x = pqNorm(text);
+    Object.keys(PQ.topics).forEach(function (id) {
+      var t = PQ.topics[id], nw = pqNorm(t[0]).split(' '), as = new Set(pqTok(t[0] + ' ' + t[1])), sc = 0, cw = new Set(pqTok(PQ.chapters[t[2]][0] + ' ' + PQ.chapters[t[2]][1])), chn = new Set(pqTok(PQ.chapters[t[2]][0])), nmn = pqNorm(t[0]);
+      q.forEach(function (w) { if (as.has(w) && !(cw.has(w) && !(nw.indexOf(w) >= 0 && !chn.has(w)) && nmn !== w)) { var n = PQ._tw[w]; sc += (n <= 2 ? 2 : n <= 5 ? 1 : 0.3) + (nw.indexOf(w) >= 0 ? 0.5 : 0); } });
+      if (sc >= 2) out.push({ id: id, sc: sc });
+    });
+    if (!out.length) return [];
+    out.sort(function (a, b) { return b.sc - a.sc; });
+    var top = out[0].sc;
+    return out.filter(function (o) { return o.sc >= top * 0.8; }).slice(0, 3).map(function (o) { return o.id; });
+  }
+  function pqTNames(tids) { return tids.map(function (t) { return PQ.topics[t][0]; }).join(' / '); }
+  function pqTopicLbl(h) { var g = PQ.tags && PQ.tags[h.pi + ':' + h.n]; return g && g.length ? ' · 🔖 ' + g.map(function (t) { return PQ.topics[t] ? PQ.topics[t][0] : t; }).join(', ') : ''; }
+  function pqHitsT(tids, papers) {
+    var res = []; (papers || PQ.papers.map(function (_, i) { return i; })).forEach(function (pi) { Object.keys(PQ.papers[pi].q).forEach(function (n) { var g = PQ.tags[pi + ':' + n]; if (g && g.some(function (t) { return tids.indexOf(t) >= 0; })) res.push({ pi: pi, n: +n }); }); });
+    return res.sort(function (a, b) { return b.pi === a.pi ? a.n - b.n : a.pi - b.pi; });
+  }
+  async function pqTopicOut(tids, papers) {
+    var hits = pqHitsT(tids, papers), nm = pqTNames(tids), pn = papers ? papers.map(function (p) { return PQ.papers[p].t; }).join(' + ') : '';
+    if (!hits.length) {
+      var any = papers ? pqHitsT(tids, null) : [], chs = []; tids.forEach(function (t) { if (chs.indexOf(PQ.topics[t][2]) < 0) chs.push(PQ.topics[t][2]); });
+      var el = pqBot('<b>' + esc2(nm) + '</b>: ' + (papers ? esc2(pn) + ' mein is topic ka koi sawal nahi mila.' : 'is topic ka koi sawal nahi mila.') + (any.length ? ' Baaki saalon mein ' + any.length + ' sawal hain.' : '') + '<div class="pyqb">' + (any.length ? '<button data-k="all">Sab saal ke ' + esc2(nm) + ' sawal</button>' : '') + '<button data-k="ch">Poore chapter ke sawal' + (papers ? ' (' + esc2(pn) + ')' : '') + '</button></div>');
+      el.querySelector('[data-k=ch]').onclick = function () { pqChapterOut(chs, papers); };
+      var ab = el.querySelector('[data-k=all]'); if (ab) ab.onclick = function () { pqTopicOut(tids, null); };
+      return;
+    }
+    var per = {}; hits.forEach(function (h) { per[h.pi] = (per[h.pi] || 0) + 1; });
+    pqBot('<b>' + esc2(nm) + '</b>: ' + hits.length + ' sawal mile — ' + Object.keys(per).map(function (p) { return esc2(PQ.papers[p].t) + ': ' + per[p]; }).join(', ') + ' <small>(offline, naye saal pehle)</small><div class="pyqh" style="margin-top:4px">Topic sawal ke text se pehchana gaya hai; image/formula-only sawal chhoot sakte hain — wo chapter search se mil jayenge.</div>');
+    await pqShow(hits, 0);
+  }
+  function pqSuggest(bubble, q, ch) {
+    if (!PQ || !bubble || bubble.classList.contains('err')) return;
+    var tids = pqTopics(q), ids = [], nm = '';
+    if (tids.length) { if (!pqHitsT(tids, null).length) tids = []; }
+    if (tids.length) nm = pqTNames(tids);
+    else { ids = pqChapters(q); if (!ids.length && ch && PQ_OF[ch]) ids = PQ_OF[ch]; if (!ids.length || !pqHits(ids, null).length) return; nm = ids.slice(0, 2).map(function (c) { return PQ.chapters[c][0]; }).join(' / '); }
+    var d = document.createElement('div'); d.className = 'pyqb'; d.innerHTML = '<button>📝 ' + esc2(nm) + ' ke recent saal ke PYQ dekhna chahte ho?</button>';
+    bubble.appendChild(d);
+    d.querySelector('button').onclick = function () {
+      d.remove(); addMsg('user', nm + ' ke recent PYQ dikhao');
+      (tids.length ? pqTopicOut(tids, null) : pqChapterOut(ids, null)).then(function () { scrollEnd(); }).catch(function (e) { addMsg('ai', '⚠ PYQ nahi nikal paaya: ' + (e && e.message || e), { err: true }); });
+    };
+    scrollEnd();
+  }
+  async function pqAsk(q, ch) {
+    if (!pqIntent(q)) return false;
+    var papers = pqPapers(q), ids = pqChapters(q), nums = [];
+    var m = q.match(/\bq\s?(\d{1,3})\b/ig); if (m) m.forEach(function (x) { nums.push(+x.replace(/\D/g, '')); });
+    var tids = pqTopics(q);
+    if (tids.length && !(nums.length && papers)) { await pqTopicOut(tids, papers); return true; }
+    if (!ids.length && ch && PQ_OF[ch]) ids = PQ_OF[ch];
+    var pn = papers ? papers.map(function (p) { return PQ.papers[p].t; }).join(' + ') : 'sab papers (2011–2026)';
+    if (!ids.length && nums.length && papers) {
+      var hs = []; papers.forEach(function (pi) { nums.forEach(function (n) { if (PQ.papers[pi].q[n]) hs.push({ pi: pi, n: n }); }); });
+      if (!hs.length) { pqBot('Biology ke sawal paper ke hisaab se Q1/Q46/Q91 se Q180/200 tak alag-alag numbering mein hain. Q number ke saath saal bhi likho (jaise NEET 2024 Q150). Physics/Chemistry yahan nahi hain.'); return true; }
+      await pqShow(hs, 0); return true;
+    }
+    if (!ids.length) {
+      var all = pqHits(null, papers), cnt = {}; all.forEach(function (h) { PQ.papers[h.pi].q[h.n].forEach(function (c) { cnt[c] = (cnt[c] || 0) + 1; }); });
+      var el = pqBot('<b>' + esc2(pn) + '</b>: biology ke ' + all.length + ' sawal. Chapter chuno 👇<div class="pyqb">' + Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).map(function (c) { return '<button data-c="' + c + '">' + esc2(PQ.chapters[c][0]) + ' (' + cnt[c] + ')</button>'; }).join('') + '</div>');
+      el.querySelectorAll('button').forEach(function (b) { b.onclick = function () { var c = b.dataset.c; pqChapterOut([c], papers); }; });
+      return true;
+    }
+    await pqChapterOut(ids, papers); return true;
+  }
+  async function pqChapterOut(ids, papers) {
+    var hits = pqHits(ids, papers), nm = ids.map(function (c) { return PQ.chapters[c][0]; }).join(' / ');
+    if (!hits.length) { pqBot('<b>' + esc2(nm) + '</b> ka koi sawal nahi mila' + (papers ? ' (' + esc2(papers.map(function (p) { return PQ.papers[p].t; }).join(' + ')) + ' mein).' : '.')); return; }
+    var per = {}; hits.forEach(function (h) { per[h.pi] = (per[h.pi] || 0) + 1; });
+    pqBot('<b>' + esc2(nm) + '</b>: ' + hits.length + ' sawal mile — ' + Object.keys(per).map(function (p) { return esc2(PQ.papers[p].t) + ': ' + per[p]; }).join(', ') + ' <small>(offline)</small><div class="pyqh" style="margin-top:4px">2011 se 2026 tak ke papers ka index hai.</div>');
+    await pqShow(hits, 0);
+  }
+
   async function ask0() {
     var q = input.value.trim(); if ((!q && !pend) || busy) return;
-    var im = pend; if (!q) q = 'Is photo mein jo question/diagram/notes hain unhe padh kar step by step samjhao ya solve karo.'; attReset();
+    var im = pend; if (!q) q = 'Is file/photo mein jo question/diagram/notes hain unhe padh kar step by step samjhao ya solve karo.'; attReset();
     var sg = $('suggest'); if (sg) sg.remove();
     input.value = ''; input.style.height = 'auto';
     var ch = +$('aiChapter').value || 0;
     history.push({ role: 'user', text: q, img: im ? 1 : 0 }); var ub = addMsg('user', q);
-    if (im) { var ti = new Image(); ti.src = im.url; ti.className = 'uimg'; ub.insertBefore(ti, ub.firstChild); }
+    if (im && im.url) { var ti = new Image(); ti.src = im.url; ti.className = 'uimg'; ub.insertBefore(ti, ub.firstChild); }
+    if (!im) { try { if (await pqAsk(q, ch)) { history.push({ role: 'ai', text: '(NEET PYQ ke sawal chat mein dikhaye gaye.)' }); save('skc_ai_chat', history.slice(-40)); scrollEnd(); return; } } catch (pe) { addMsg('ai', '\u26a0 PYQ sawal nahi nikal paaya: ' + (pe && pe.message || pe), { err: true }); return; } }
     var engine = pickEngine();
     if (im) {
       if (S.key) engine = 'gemini';
-      else { var m1 = { role: 'ai', err: true, text: 'Photo samajhne ke liye Gemini chahiye. ⚙ Settings mein Gemini API key daalo. Gemma 1B (offline) sirf text padh sakta hai, photo nahi.' }; history.push(m1); addMsg('ai', m1.text, m1); save('chem_ai_chat', history.slice(-40)); scrollEnd(); openSheet(); return; }
+      else { var m1 = { role: 'ai', err: true, text: 'Photo samajhne ke liye Gemini chahiye. ⚙ Settings mein Gemini API key daalo. Gemma 1B (offline) sirf text padh sakta hai, photo nahi.' }; history.push(m1); addMsg('ai', m1.text, m1); save('skc_ai_chat', history.slice(-40)); scrollEnd(); openSheet(); return; }
     }
     if (engine === 'none') {
       var m0 = { role: 'ai', err: true, text: 'AI abhi set up nahi hai. ⚙ Settings mein Gemini API key daalo (online ke liye) ya Gemma model load karo (offline ke liye).' };
-      history.push(m0); addMsg('ai', m0.text, m0); save('chem_ai_chat', history.slice(-40)); scrollEnd(); openSheet(); return;
+      history.push(m0); addMsg('ai', m0.text, m0); save('skc_ai_chat', history.slice(-40)); scrollEnd(); openSheet(); return;
     }
     busy = true; sendBtn.disabled = true;
     var bubble = addMsg('ai', ''); bubble.innerHTML = '<span class="dots"><i></i><i></i><i></i></span> <small class="wt" style="opacity:.6;margin-left:6px"></small>'; scrollEnd();
@@ -2938,13 +3426,14 @@
       if ((wantsFig(q) || imgReq) && !fsp.ids.length && !fsp.sims.length && navigator.onLine !== false) webImageInto(bubble, q, true);
       if (imgReq && engine === 'gemini') aiImageInto(bubble, q + '. Clean, colourful, well-labelled educational illustration for a Class 11-12 NCERT Chemistry / NEET student. English labels, white background.');
       addMeta(bubble, label, docs);
+      try { pqSuggest(bubble, q, ch); } catch (se) {}
       history.push({ role: 'ai', text: answer, engine: label, docs: docs.slice(0, 3).map(function (d) { return { ch: d.ch, title: d.title }; }) });
     } catch (e) {
       err = friendly(e); bubble.className = 'msg ai err'; bubble.innerHTML = md(err);
       history.push({ role: 'ai', text: err, err: true });
     }
     if (waitTimer) { clearInterval(waitTimer); waitTimer = null; }
-    save('chem_ai_chat', history.slice(-40));
+    save('skc_ai_chat', history.slice(-40));
     busy = false; sendBtn.disabled = false; scrollEnd();
   }
 
@@ -2952,10 +3441,10 @@
   $('composer').addEventListener('submit', function (e) { e.preventDefault(); ask(); });
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(); } });
   input.addEventListener('input', function () { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; });
-  $('aiClear').addEventListener('click', function () { if (busy) return; history = []; save('chem_ai_chat', []); renderAll(); toast('Chat cleared'); });
+  $('aiClear').addEventListener('click', function () { if (busy) return; history = []; save('skc_ai_chat', []); renderAll(); toast('Chat cleared'); });
 
   var sheet = $('sheet');
-  function openSheet() { $('setMode').value = S.mode; $('setKey').value = S.key; sheet.hidden = false; }
+  var openSheet = function () { $('setMode').value = S.mode; $('setKey').value = S.key; sheet.hidden = false; };
   function closeSheet() { sheet.hidden = true; }
   $('aiSettings').addEventListener('click', openSheet);
   $('sheetClose').addEventListener('click', closeSheet);
@@ -2963,7 +3452,7 @@
   $('showKey').addEventListener('click', function () { var f = $('setKey'), s = f.type === 'password'; f.type = s ? 'text' : 'password'; this.textContent = s ? 'Hide' : 'Show'; });
   $('sheetSave').addEventListener('click', function () {
     S.mode = $('setMode').value; S.key = $('setKey').value.replace(/[\s"']/g, ''); delete S.model;
-    save('chem_ai_settings', S); updateStatus(); closeSheet(); toast('Settings saved');
+    save('skc_ai_settings', S); updateStatus(); closeSheet(); toast('Settings saved');
   });
   function runLoad(src) {
     $('loadGemma').disabled = $('pickGemma').disabled = true;
@@ -2973,15 +3462,165 @@
   $('pickGemma').addEventListener('click', function () { if (G) runLoad('pick'); else $('gemmaFile').click(); });
   $('gemmaFile').addEventListener('change', function () { if (this.files && this.files[0]) runLoad(this.files[0]); });
 
-  if (G) {
-    $('loadGemma').textContent = 'Load saved model';
-    $('gemmaHint').innerHTML = 'Gemma 3 1B <b>.task</b> file (~528 MB) <b>Choose file</b> se ek baar chuno. App use apne andar copy karke hamesha yaad rakhegi, phir offline chalega.';
-    G.status().then(function (st) {
-      if (st && st.hasModel) { gSay('Saved model mila. Load ho raha hai…'); nativeLoad(false).catch(function (e) { gSay(e && e.message ? e.message : 'Gemma load nahi hua.', 'bad'); }); }
-    }).catch(function () {});
+  /* ---- in-app model download (like Google AI Edge Gallery) ---- */
+  var HF_BUILTIN = ''; /* build workflow GitHub Secret HF_TOKEN se yahan bharta hai */
+  function lsg2(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lss2(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var MODELS = [
+    { id: 'gemma', name: 'Gemma 3 1B', size: '529 MB', ram: 4, tpl: 'gemma', gated: true, repo: 'litert-community/Gemma3-1B-IT', url: 'https://huggingface.co/litert-community/Gemma3-1B-IT/resolve/main/gemma3-1b-it-int4.task', note: 'Sabse halka aur tez. Is app mein test ho chuka hai.' },
+    { id: 'qwen15', name: 'Qwen 2.5 1.5B', size: '1.6 GB', ram: 6, tpl: 'chatml', gated: false, repo: 'litert-community/Qwen2.5-1.5B-Instruct', url: 'https://huggingface.co/litert-community/Qwen2.5-1.5B-Instruct/resolve/main/Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv1280.task', note: 'Behtar jawab, thoda dheema. Naya option, abhi test nahi hua.' },
+    { id: 'g3n2', name: 'Gemma 3n E2B', size: '3.1 GB', ram: 8, tpl: 'gemma', gated: true, repo: 'google/gemma-3n-E2B-it-litert-preview', url: 'https://huggingface.co/google/gemma-3n-E2B-it-litert-preview/resolve/main/gemma-3n-E2B-it-int4.task', note: 'Zyada smart. Naya option, abhi test nahi hua.' },
+    { id: 'g3n4', name: 'Gemma 3n E4B', size: '4.4 GB', ram: 12, tpl: 'gemma', gated: true, repo: 'google/gemma-3n-E4B-it-litert-preview', url: 'https://huggingface.co/google/gemma-3n-E4B-it-litert-preview/resolve/main/gemma-3n-E4B-it-int4.task', note: 'Sabse smart, bhaari. Naya option, abhi test nahi hua.' }
+  ];
+  function modelOf(id) { return MODELS.filter(function (m) { return m.id === id; })[0] || MODELS[0]; }
+  function activeId() { return modelOf(lsg2('skc_off_model') || 'gemma').id; }
+  var dlBusy = null, phoneMb = 0, mState = {};
+  function mb(n) { return (n / 1048576).toFixed(n > 1e8 ? 0 : 1); }
+  function showDl(on, pct, txt) { $('gdl').hidden = !on; if (pct != null) $('gdlBar').style.width = Math.max(0, pct) + '%'; if (txt != null) $('gdlTxt').textContent = txt; }
+  function bestId() { var b = null; MODELS.forEach(function (m) { if (phoneMb && phoneMb >= m.ram * 1024 * 0.8) b = m.id; }); return b; }
+  function renderOff() {
+    var L = $('offList'); if (!L) return; L.innerHTML = '';
+    var best = bestId(), act = activeId();
+    $('ramNote').textContent = phoneMb ? 'Aapke phone mein ~' + Math.round(phoneMb / 1024) + ' GB RAM hai.' + (best ? ' Aapke liye best: ' + modelOf(best).name + '.' : '') : 'Apni phone ki RAM ke hisaab se model chuno.';
+    MODELS.forEach(function (m) {
+      var st = mState[m.id] || {}, row = document.createElement('div'), has = !!st.hasModel, inUse = has && act === m.id && llm && llm.id === m.id;
+      row.className = 'mrow' + (inUse ? ' act' : '');
+      var heavy = phoneMb && phoneMb < m.ram * 1024 * 0.8;
+      var badge = '<span class="ramb' + (m.id === best ? ' best' : heavy ? ' heavy' : '') + '">' + m.ram + ' GB RAM' + (m.id === best ? ' ✓' : '') + '</span>';
+      row.innerHTML = '<div class="mt"><b>' + esc2(m.name) + '</b><span class="sz">' + m.size + '</span>' + badge + '</div><p>' + esc2(m.note) + (heavy ? ' (Aapke phone ke liye bhaari ho sakta hai.)' : '') + '</p><div class="btn-row"></div>';
+      var br = row.querySelector('.btn-row');
+      function btn(t, cls, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn2' + (cls ? ' ' + cls : ''); b.textContent = t; b.addEventListener('click', fn); br.appendChild(b); return b; }
+      if (dlBusy === m.id) btn('Pause / Cancel', '', function () { G.cancelDownload().catch(function () {}); });
+      else if (!has) { var b = btn(st.partial > 0 ? '⬇ Resume (' + mb(st.partial) + ' MB ho chuka)' : '⬇ Download', 'prim', function () { startDownload(m); }); if (dlBusy) b.disabled = true; }
+      else {
+        if (inUse) { var u = btn('In use ✓', '', function () {}); u.disabled = true; }
+        else btn('Use this', 'prim', function () { lss2('skc_off_model', m.id); gSay(m.name + ' load ho raha hai…'); nativeLoad(false, m.id).catch(function (e) { gSay(e && e.message ? e.message : 'Load nahi hua.', 'bad'); }); });
+        btn('Delete', '', function () {
+          if (!confirm(m.name + ' delete karna hai? Dobara ' + m.size + ' download karna padega.')) return;
+          G.deleteModel({ id: m.id }).then(function () { if (llm && llm.id === m.id) { llm = null; updateStatus(); } gSay(m.name + ' delete ho gaya.'); return refreshModelUi(); }).catch(function () {});
+        });
+      }
+      L.appendChild(row);
+    });
   }
-  $('aiAttach').addEventListener('click', function () { $('aiFile').click(); });
-  $('aiFile').addEventListener('change', function () { if (this.files && this.files[0]) attLoad(this.files[0]); });
+  window.__offRender = renderOff;
+  function refreshModelUi() {
+    return Promise.all(MODELS.map(function (m) { return G.status({ id: m.id }).then(function (st) { mState[m.id] = st || {}; }).catch(function () {}); })).then(renderOff);
+  }
+  async function startDownload(m) {
+    if (dlBusy) return;
+    var tok = m.gated ? HF_BUILTIN : '';
+    if (m.gated && !tok) { gSay('Is build mein Hugging Face token nahi hai. GitHub mein HF_TOKEN secret daalkar app dobara build karo, ya "Ya model file chuno" se file chuno.', 'bad'); return; }
+    dlBusy = m.id; renderOff(); $('pickGemma').disabled = true;
+    var t0 = Date.now(), b0 = null, h = null;
+    showDl(true, 0, 'Download shuru ho raha hai…'); gSay(m.name + ' download ho raha hai. Wi-Fi par rakho aur app khuli rakho.');
+    try {
+      h = await G.addListener('dlProgress', function (e) {
+        if (b0 == null) b0 = e.done;
+        var sp = (e.done - b0) / Math.max(1, (Date.now() - t0) / 1000);
+        var eta = e.total > 0 && sp > 1 ? Math.round((e.total - e.done) / sp) : 0;
+        showDl(true, e.pct, m.name + '  ·  ' + e.pct + '%  ·  ' + mb(e.done) + ' / ' + mb(e.total) + ' MB' + (sp > 1 ? '  ·  ' + (sp / 1048576).toFixed(1) + ' MB/s' : '') + (eta ? '  ·  ~' + Math.ceil(eta / 60) + ' min' : ''));
+      });
+      await G.download({ url: m.url, token: tok, id: m.id });
+      showDl(true, 100, 'Download complete ✓');
+      lss2('skc_off_model', m.id);
+      await nativeLoad(false, m.id);
+    } catch (e) {
+      var msg = String(e && (e.message || e) || '');
+      if (/cancel/i.test(msg)) gSay('Download ruk gaya. "Resume" se wahin se aage badhega.');
+      else if (/auth_401|auth_403/.test(msg)) gSay('Token galat hai ya license accept nahi hua. huggingface.co/' + m.repo + ' par "Acknowledge license" dabao aur GitHub ka HF_TOKEN secret check karo.', 'bad');
+      else if (/space/i.test(msg)) gSay('Phone mein jagah kam hai (' + m.size + ' chahiye).', 'bad');
+      else gSay('Download fail: ' + msg.slice(0, 80) + '. Dobara dabao, wahin se aage badhega.', 'bad');
+    } finally {
+      if (h && h.remove) h.remove();
+      dlBusy = null; $('pickGemma').disabled = false;
+      refreshModelUi().then(function () { setTimeout(function () { if (!dlBusy) showDl(false); }, 2500); }).catch(function () {});
+    }
+  }
+
+  if (G) {
+    $('pickGemma').textContent = 'Ya model file chuno…';
+    try { G.ramInfo().then(function (r) { phoneMb = (r && r.totalMb) || 0; renderOff(); }).catch(function () {}); } catch (e) {}
+    refreshModelUi().catch(function () {});
+    G.status({ id: activeId() }).then(function (st) {
+      if (st && st.hasModel) { gSay('Saved model mila. Load ho raha hai…'); nativeLoad(false).catch(function (e) { gSay(e && e.message ? e.message : 'Load nahi hua.', 'bad'); }); }
+    }).catch(function () {});
+  } else {
+    $('offList').innerHTML = '<p class="hint">Model download sirf Android app mein hota hai. Browser mein "Ya model file chuno" se file do.</p>'; $('loadGemma').hidden = false;
+  }
+  /* ---- in-app picker (replaces the phone's native list) ---- */
+  var pickEl = $('pick');
+  function pickOne(o) {
+    $('pkTitle').textContent = o.title || '';
+    var L = $('pkList'); L.innerHTML = ''; var lastG = null;
+    o.items.forEach(function (it) {
+      if (it.group && it.group !== lastG) { var g = document.createElement('div'); g.className = 'pk-g'; g.textContent = it.group; L.appendChild(g); lastG = it.group; }
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'pk-i' + (String(it.v) === String(o.cur) ? ' on' : '');
+      b.innerHTML = (it.icon || '') + '<span><b>' + esc2(it.label) + '</b>' + (it.sub ? '<small>' + esc2(it.sub) + '</small>' : '') + '</span>';
+      b.addEventListener('click', function () { pickEl.hidden = true; o.onPick(it.v); });
+      L.appendChild(b);
+    });
+    pickEl.hidden = false;
+    var on = L.querySelector('.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'center' });
+  }
+  function esc2(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  pickEl.addEventListener('click', function (e) { if (e.target === pickEl) pickEl.hidden = true; });
+
+  /* chapter list: 18 (11th) + 10 (12th) = 28 */
+  var chSel = $('aiChapter');
+  function chLab(n) { return window.__chLabel ? window.__chLabel(n) : 'Ch ' + n; }
+  (function () {
+    var o = document.createElement('option'); o.value = ''; o.textContent = 'All ' + OUTLINE.length + ' chapters'; chSel.appendChild(o);
+    OUTLINE.forEach(function (c) { var op = document.createElement('option'); op.value = c.n; op.textContent = chLab(c.n) + ' \u00b7 ' + c.title; chSel.appendChild(op); });
+  })();
+  function chapSync() { var n = +chSel.value || 0, c = OUTLINE.filter(function (x) { return x.n === n; })[0]; $('aiChapTxt').textContent = c ? chLab(c.n) + ' \u00b7 ' + c.title : 'All ' + OUTLINE.length + ' chapters'; }
+  $('aiChapBtn').addEventListener('click', function () {
+    var items = [{ v: '', label: 'All ' + OUTLINE.length + ' chapters', sub: 'Poori book mein se jawab' }];
+    OUTLINE.forEach(function (c) { var el = document.querySelector('.chapter[data-n="' + c.n + '"]'), ed = el ? el.dataset.ed : (c.n > 100 ? 'old' : 'new'), cl = el ? (el.dataset.cl || el.dataset.cls) : ''; items.push({ v: c.n, label: chLab(c.n) + ' \u00b7 ' + c.title, group: (ed === 'old' ? 'Old NCERT' : 'New NCERT') + (cl ? ' \u00b7 Class ' + cl : '') }); });
+    pickOne({ title: 'Chapter chuno', items: items, cur: chSel.value, onPick: function (v) { chSel.value = String(v); chapSync(); chSel.dispatchEvent(new Event('change')); } });
+  });
+  chapSync();
+
+  /* status pill: online / offline model switcher */
+  statusEl.addEventListener('click', function () {
+    var items = [{ v: 'auto', label: 'Auto', sub: 'Online ho to Gemini, warna offline model', group: 'Mode' },
+      { v: 'gemini', label: 'Online \u00b7 Gemini', sub: S.key ? 'Internet se, tez aur sahi' : 'Pehle Gemini key daalo (Settings)', group: 'Online' }];
+    MODELS.forEach(function (m) { var has = mState[m.id] && mState[m.id].hasModel; items.push({ v: 'off:' + m.id, label: m.name + ' \u00b7 ' + m.ram + ' GB RAM', sub: has ? 'Downloaded \u00b7 ' + m.size : 'Download nahi hua \u00b7 ' + m.size + ' (Settings mein download)', group: 'Offline model' }); });
+    items.push({ v: 'settings', label: 'AI Settings kholo', sub: 'Key aur model download', group: 'Aur' });
+    pickOne({ title: 'AI model chuno', items: items, cur: S.mode === 'device' ? 'off:' + activeId() : S.mode, onPick: function (v) {
+      if (v === 'settings') { openSheet(); return; }
+      if (v.indexOf('off:') === 0) {
+        var id = v.slice(4), m = modelOf(id);
+        if (!G) { toast('Offline model sirf Android app mein chalta hai'); return; }
+        if (!(mState[id] && mState[id].hasModel)) { toast(m.name + ' pehle download karo'); openSheet(); return; }
+        lss2('skc_off_model', id); S.mode = 'device'; save('skc_ai_settings', S); updateStatus();
+        gSay(m.name + ' load ho raha hai\u2026'); toast(m.name + ' load ho raha hai\u2026');
+        nativeLoad(false, id).then(function () { toast(m.name + ' ready'); }).catch(function (e) { toast(e && e.message ? e.message : 'Load nahi hua'); });
+        return;
+      }
+      S.mode = v; save('skc_ai_settings', S); updateStatus(); toast(v === 'gemini' ? 'Online Gemini' : 'Auto mode');
+    } });
+  });
+
+  /* mode list */
+  var modeSel = $('setMode');
+  function modeSync() { $('setModeTxt').textContent = { auto: 'Auto (online \u2192 Gemini, offline \u2192 phone AI)', gemini: 'Only Gemini (online)', device: 'Only offline (phone AI)' }[modeSel.value] || 'Auto'; }
+  $('setModeBtn').addEventListener('click', function () {
+    pickOne({ title: 'Mode', cur: modeSel.value, onPick: function (v) { modeSel.value = v; modeSync(); },
+      items: [{ v: 'auto', label: 'Auto', sub: 'Online ho to Gemini, warna offline phone AI' }, { v: 'gemini', label: 'Only Gemini (online)', sub: 'Hamesha internet se' }, { v: 'device', label: 'Only offline (phone AI)', sub: 'Internet ke bina, sirf download kiya model' }] });
+  });
+  var _os = openSheet; openSheet = function () { _os(); modeSync(); };
+  $('aiSettings').removeEventListener('click', _os); $('aiSettings').addEventListener('click', openSheet);
+
+  /* + menu: Camera / Gallery / File */
+  var IC = { cam: '<svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>', gal: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>', doc: '<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>' };
+  $('aiAttach').addEventListener('click', function () {
+    pickOne({ title: 'Jodo', cur: '', onPick: function (v) { $(v === 'cam' ? 'aiCam' : v === 'gal' ? 'aiFile' : 'aiDoc').click(); },
+      items: [{ v: 'cam', label: 'Camera', sub: 'Abhi photo kheencho', icon: IC.cam }, { v: 'gal', label: 'Gallery', sub: 'Phone se photo chuno', icon: IC.gal }, { v: 'doc', label: 'File', sub: 'PDF, text ya image file', icon: IC.doc }] });
+  });
+  ['aiFile', 'aiCam', 'aiDoc'].forEach(function (id) {
+    $(id).addEventListener('change', function () { if (this.files && this.files[0]) attLoad(this.files[0]); this.value = ''; });
+  });
   chatEl.addEventListener('click', dgClick);
   chatEl.addEventListener('click', simClick);
   renderAll(); updateStatus();
@@ -3008,10 +3647,10 @@
   function label(c) { return chLabel(c.n) + ' · ' + c.title; }
   function openCh(c, extra) { window.location.href = 'pdf-viewer.html?f=' + encodeURIComponent(c.file) + '&t=' + encodeURIComponent(label(c)) + (extra || ''); }
   function show(v) { var t = document.querySelector('.tab[data-view="' + v + '"]'); if (t) t.click(); }
-  function openIG() { if (!IG) { if (window.__toast) window.__toast('Contact details jald add hongi'); return; } try { window.location.href = IG; } catch (e) { window.open(IG, '_blank'); } }
+  function openIG() { if (!IG) { var t = document.querySelector('.tab[data-view="contact"]'); if (t) t.click(); return; } try { window.location.href = IG; } catch (e) { window.open(IG, '_blank'); } }
 
   /* ---- data ---- */
-  function favs() { return lsj('chem_fav', []); }
+  function favs() { return lsj('skc_fav', []); }
   function recents() {
     var pr = lsj('zl_prog', {}), out = [];
     CH.forEach(function (c) { var e = pr[c.file]; if (e && e.ts) out.push({ c: c, n: e.n || 1, N: e.N || 0, ts: e.ts }); });
@@ -3029,8 +3668,7 @@
   function fcData() {
     var out = [], total = 0;
     CH.forEach(function (c) {
-      var a = lsj('vpair_ann_' + encodeURIComponent(c.file), null), cnt = 0;
-      if (a && a.pages) Object.keys(a.pages).forEach(function (k) { (a.pages[k] || []).forEach(function (s) { if (s.k === 'h') cnt++; }); });
+      var cnt = lsj('skc_cards', []).filter(function (x) { return x && x.f === c.file; }).length;
       if (cnt) { out.push({ c: c, cnt: cnt }); total += cnt; }
     });
     return { items: out, total: total };
@@ -3092,7 +3730,7 @@
     e.stopPropagation(); e.preventDefault();
     var c = CH.filter(function (x) { return x.el === s.closest('.chapter'); })[0], f = favs(), i = f.indexOf(c.n);
     if (i > -1) f.splice(i, 1); else f.push(c.n);
-    lss('chem_fav', f); refresh();
+    lss('skc_fav', f); refresh();
     toastMsg(i > -1 ? 'Favourite se hataya' : 'Favourite mein joda gaya');
   }, true);
 
@@ -3129,8 +3767,8 @@
   }
   function showFc() {
     var d = fcData(); current = [];
-    if (!d.total) { lib('Flashcards', '<div class="lib-empty">Abhi koi highlight nahi.<br>PDF mein pencil dabakar highlighter se text par line khicho, phir flashcards ban jayenge.</div>'); return; }
-    lib('Flashcards', d.items.map(function (it) { current.push(function () { openCh(it.c, '&cards=1'); }); return rowHtml(current.length - 1, label(it.c), it.cnt + ' highlight' + (it.cnt > 1 ? 's' : ''), 'Practice'); }).join('')); wire();
+    if (!d.total) { lib('Flashcards', '<div class="lib-empty">Abhi koi flashcard nahi.<br>PDF mein pencil dabao, highlighter se line khicho, phir Save ke bagal wala flashcard icon dabao.</div>'); return; }
+    lib('Flashcards', d.items.map(function (it) { current.push(function () { openCh(it.c, '&cards=1'); }); return rowHtml(current.length - 1, label(it.c), it.cnt + ' flashcard' + (it.cnt > 1 ? 's' : ''), 'Practice'); }).join('')); wire();
   }
 
   /* ---- drawer ---- */
@@ -3139,14 +3777,14 @@
   function closeDr() { dr.classList.remove('open'); bg.classList.remove('open'); }
   $('menuOpen').addEventListener('click', openDr);
   bg.addEventListener('click', closeDr);
-  var ACT = { home: function () { show('chapters'); window.scrollTo(0, 0); }, recent: showRecent, fav: showFav, bm: showBm, fc: showFc, ai: function () { show('ai'); }, mentor: function () { show('mentor'); }, contact: openIG };
+  var ACT = { home: function () { show('chapters'); window.scrollTo(0, 0); }, recent: showRecent, fav: showFav, bm: showBm, fc: showFc, ai: function () { show('ai'); }, mentor: function () { show('mentor'); }, update: function () { if (window.__checkUpdate) window.__checkUpdate(true); }, contact: openIG };
   [].slice.call(dr.querySelectorAll('[data-act]')).forEach(function (b) { b.addEventListener('click', function () { closeDr(); var f = ACT[b.dataset.act]; if (f) setTimeout(f, 120); }); });
   $('dRecent').addEventListener('click', function () { var r = recents()[0]; if (r) openCh(r.c); else toastMsg('Pehle koi chapter kholo'); });
   $('dFav').addEventListener('click', showFav); $('dBm').addEventListener('click', showBm); $('dFc').addEventListener('click', showFc);
   function toastMsg(m) { if (window.__toast) window.__toast(m); }
 
   /* Contact tab -> straight to Instagram */
-  document.querySelector('.tab[data-view="contact"]').addEventListener('click', function (e) { e.stopImmediatePropagation(); openIG(); }, true);
+  document.querySelector('.tab[data-view="contact"]').addEventListener('click', function (e) { if (!IG) return; e.stopImmediatePropagation(); openIG(); }, true);
 
   window.addEventListener('pageshow', refresh);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
@@ -3202,5 +3840,116 @@
 })();
 </script>
 
+
+<div class="upd-bg" id="updBg" role="dialog" aria-modal="true" aria-labelledby="updT">
+  <div class="upd-card">
+    <div class="upd-ic"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div>
+    <h3 id="updT">Naya update aaya hai!</h3>
+    <span class="upd-v" id="updV"></span>
+    <p id="updP">App ka naya version ready hai. Update karke naye chapters aur features paao.</p>
+    <div class="upd-notes" id="updN" hidden></div>
+    <div class="upd-prog" id="updProg"><div class="pb"><i id="updBar"></i></div><div class="pt" id="updPt">Download shuru ho raha hai…</div></div>
+    <div class="upd-actions">
+      <button type="button" class="upd-go" id="updGo">Abhi Update Karo</button>
+      <button type="button" class="upd-later" id="updLater">Baad mein</button>
+    </div>
+    <div class="upd-hint">Download app ke andar hi hoga. Phir Android ka Install screen aayega, wahan Install / Update dabao.</div>
+  </div>
+</div>
+<script>
+/* ============ auto update check (GitHub Releases) ============ */
+(function () {
+  'use strict';
+  var REPO = 'mdamirhamza01234/chemistry-for-neet-';
+  var APP_BUILD = 0; /* build workflow yahan apna build number likhta hai */
+  var $ = function (id) { return document.getElementById(id); };
+  var bg = $('updBg'), cur = null, busy = false;
+  function lsg(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function toast(m) { if (window.__toast) window.__toast(m); }
+  var ver = $('drVer'); if (ver) ver.textContent = APP_BUILD ? 'Installed: build ' + APP_BUILD : 'Development version';
+
+  function buildOf(rel) { var m = /(\d+)/.exec(rel && rel.tag_name || ''); return m ? +m[1] : 0; }
+  function apkUrl(rel) {
+    var a = (rel.assets || []).filter(function (x) { return /\.apk$/i.test(x.name || ''); })[0];
+    return a ? a.browser_download_url : rel.html_url;
+  }
+  function clean(t) { return String(t || '').replace(/<[^>]+>/g, '').replace(/[#*`>_]/g, '').replace(/\r/g, '').trim().slice(0, 500); }
+
+  function show(rel, b) {
+    cur = { rel: rel, b: b };
+    $('updV').textContent = 'Build ' + APP_BUILD + ' \u2192 Build ' + b;
+    var notes = clean(rel.body), n = $('updN');
+    n.textContent = notes; n.hidden = !notes;
+    bg.classList.add('show');
+  }
+  function hide() { bg.classList.remove('show'); }
+  var UP = null;
+  try { if (window.Capacitor && window.Capacitor.isPluginAvailable && window.Capacitor.isPluginAvailable('AppUpdater')) UP = window.Capacitor.Plugins.AppUpdater; } catch (e) { UP = null; }
+  var downloading = false;
+  function setProg(on, pct, txt) {
+    $('updProg').classList.toggle('on', on);
+    if (pct != null) $('updBar').style.width = pct + '%';
+    if (txt) $('updPt').textContent = txt;
+  }
+  function browserFallback(u) { try { window.location.href = u; } catch (e) { window.open(u, '_blank'); } }
+  $('updGo').addEventListener('click', function () {
+    if (!cur || downloading) return; var u = apkUrl(cur.rel);
+    if (!UP) { hide(); toast('Download shuru ho raha hai\u2026'); browserFallback(u); return; }
+    downloading = true; $('updGo').disabled = true; $('updLater').disabled = true;
+    $('updGo').textContent = 'Download ho raha hai\u2026';
+    setProg(true, 0, 'Download shuru ho raha hai\u2026');
+    var h = null;
+    function end() { downloading = false; $('updGo').disabled = false; $('updLater').disabled = false; $('updGo').textContent = 'Abhi Update Karo'; if (h && h.remove) h.remove(); }
+    try {
+      UP.addListener('progress', function (e) {
+        if (e.pct >= 0) setProg(true, e.pct, 'Download: ' + e.pct + '% (' + Math.round(e.done / 1048576) + ' / ' + Math.round(e.total / 1048576) + ' MB)');
+        else setProg(true, 50, 'Download: ' + Math.round(e.done / 1048576) + ' MB');
+      }).then(function (hh) { h = hh; });
+    } catch (e) {}
+    UP.install({ url: u }).then(function () {
+      setProg(true, 100, 'Ho gaya! Install screen mein Update dabao.'); end(); setTimeout(hide, 1500);
+    }).catch(function (err) {
+      var m = String(err && (err.message || err) || '');
+      end();
+      if (/needs_permission/.test(m)) { setProg(true, 0, 'Settings mein "Is source se install allow karo" ON karo, phir wapas aakar dobara dabao.'); return; }
+      setProg(true, 0, 'Download fail hua (' + m.slice(0, 40) + '). Dobara try karo.');
+    });
+  });
+  $('updLater').addEventListener('click', function () { if (cur) lss('skc_upd_skip', String(cur.b)); hide(); });
+  bg.addEventListener('click', function (e) { if (e.target === bg) { if (cur) lss('skc_upd_skip', String(cur.b)); hide(); } });
+
+  function check(manual) {
+    if (busy) return; busy = true;
+    if (manual) toast('Update check ho raha hai\u2026');
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var to = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+    fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { 'Accept': 'application/vnd.github+json' }, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (rel) {
+        var b = buildOf(rel);
+        if (!APP_BUILD) { if (manual) toast('Ye development version hai'); return; }
+        if (b > APP_BUILD) {
+          if (manual || lsg('skc_upd_skip') !== String(b)) show(rel, b);
+        } else if (manual) toast('App up to date hai \u2713 (build ' + APP_BUILD + ')');
+      })
+      .catch(function () { if (manual) toast('Update check nahi ho paya. Internet check karo.'); })
+      .then(function () { clearTimeout(to); busy = false; });
+  }
+  window.__checkUpdate = check;
+
+  /* app khulte hi (thoda ruk kar) aur wapas aane par check */
+  var last = 0;
+  function auto() { var now = Date.now(); if (now - last < 30 * 60 * 1000) return; last = now; check(false); }
+  window.addEventListener('load', function () { setTimeout(auto, 2500); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) auto(); });
+})();
+</script>
+<script>
+(function () {
+  var d = document, b = d.getElementById('aiBack'), pill = d.getElementById('aiStatus'), st = d.getElementById('aiSettings');
+  if (b) b.addEventListener('click', function () { var t = d.querySelector('.tab[data-view="chapters"]'); if (t) t.click(); });
+})();
+</script>
 </body>
 </html>

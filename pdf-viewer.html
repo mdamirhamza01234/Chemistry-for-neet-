@@ -36,6 +36,26 @@
   }
 
   /* ---- search ---- */
+  #cardSheet{position:fixed; inset:0; z-index:40; max-height:none; height:100%; border:0; border-radius:0; background:var(--bg); display:flex; flex-direction:column; padding:calc(8px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); overflow:hidden;}
+  #cardSheet[hidden]{display:none;}
+  .fcHead{display:flex; align-items:center; gap:6px; padding-bottom:8px; border-bottom:1px solid var(--line); margin:0 -14px 10px; padding-left:8px; padding-right:14px;}
+  .fcHead h3{margin:0; font-size:18px;}
+  #cardBody{flex:1; min-height:0; display:flex; flex-direction:column;}
+  .fcScroll{flex:1; min-height:0; overflow-y:auto;}
+  .fcScroll .fcImg img{max-height:none;}
+  .fcFoot{flex:none;}
+  .fcsave{flex:none; width:40px; height:40px; border:none; border-radius:12px; background:rgba(169,184,255,.18); color:#C9D3FF; display:flex; align-items:center; justify-content:center; cursor:pointer; margin-right:6px;}
+  .fcsave svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+  .fcsave:active{transform:scale(.92);}
+  .aiarea{background:rgba(255,196,87,.20); color:#FFD27A;}
+  .fcNav{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px;}
+  .fcNav button{flex:none; width:44px; height:40px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.06); color:inherit; font-size:18px; font-weight:700; cursor:pointer;}
+  .fcNav button:disabled{opacity:.35;}
+  .fcNav .mid{flex:1; text-align:center; font-size:12.5px; color:var(--soft); font-weight:700;}
+  .fcAct{display:flex; gap:10px; margin-top:12px;}
+  .fcAct button{flex:1; display:flex; align-items:center; justify-content:center; gap:8px; padding:13px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.06); color:inherit; font-weight:700; font-size:14px; cursor:pointer;}
+  .fcAct button.go{background:linear-gradient(135deg,var(--violet),#5A3DE0); border-color:transparent; color:#fff;}
+  .fcAct svg{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
   .searchbar{flex:none; display:flex; align-items:center; gap:6px; padding:8px 10px; background:var(--bar); border-bottom:1px solid var(--line); z-index:19;}
   .searchbar input{
     flex:1; min-width:0; background:rgba(255,255,255,.07); border:1px solid var(--line); border-radius:12px; color:var(--ink);
@@ -209,6 +229,11 @@
   #aiChips{display:flex; gap:8px; overflow-x:auto; padding:10px 0 6px; flex:none; -webkit-overflow-scrolling:touch;}
   #aiChips button{flex:none; padding:8px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.06); font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap;}
   #aiMsgs{flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding:6px 0; -webkit-user-select:text; user-select:text;}
+  .qimg{display:block; width:100%; margin-top:8px; border-radius:12px; background:#fff;}
+  .pyqh{font-size:13px; color:var(--soft);} .pyqh b{color:var(--ink);}
+  .pyqb{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+  .pyqb button{padding:8px 14px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid var(--line); color:var(--ink); font:inherit; font-size:13.5px; font-weight:600;}
+  .pyqa{margin-top:8px; padding:10px 12px; border-radius:12px; background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.4); font-size:14.5px;}
   .aiM{max-width:92%; padding:10px 13px; border-radius:16px; font-size:14.5px; line-height:1.55; overflow-wrap:anywhere; -webkit-user-select:text; user-select:text;}
   .aiM.u{align-self:flex-end; background:linear-gradient(135deg,#2563eb,#0891b2); color:#fff; border-bottom-right-radius:5px; white-space:pre-wrap;}
   .aiM.a{align-self:flex-start; background:rgba(255,255,255,.07); border:1px solid var(--line); border-bottom-left-radius:5px;}
@@ -251,6 +276,8 @@
   <header class="bar">
     <button class="ib" id="backBtn" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
     <div class="ttl" id="ttl">PDF</div>
+    <button class="fcsave aiarea" id="aiAreaBtn" hidden aria-label="Gher kar AI se pucho"><svg viewBox="0 0 24 24"><path d="M12 2.5l1.7 4.8L18.5 9l-4.8 1.7L12 15.5l-1.7-4.8L5.5 9l4.8-1.7z"/><path d="M18.5 14.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></svg></button>
+    <button class="fcsave" id="fcSaveBtn" hidden aria-label="Highlight ko flashcard banao"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h14v12"/></svg></button>
     <button class="savebtn" id="saveBtn" hidden>Save</button>
     <button class="pg" id="pgInd" aria-label="Go to page">&ndash; / &ndash;</button>
     <button class="ib" id="fullBtn" aria-label="Full view"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -377,7 +404,7 @@
 </div>
 
 <div class="sheet tall" id="cardSheet" hidden>
-  <h3>Flashcards <span style="font-weight:600;color:var(--soft);font-size:13px">(aapke highlights se)</span></h3>
+  <div class="fcHead"><button class="ib" id="fcBack" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" style="stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h3>Flashcards <span style="font-weight:600;color:var(--soft);font-size:13px">(aapke save kiye hue)</span></h3></div>
   <div id="cardBody"></div>
 </div>
 
@@ -417,6 +444,8 @@
   import(toUrl(LIB)).then(function(m){ window.pdfjsLib = m; }).catch(function(e){ window.__pdfErr = String(e && e.message || e); });
 })();
 </script>
+<script src="remote-pdfs.js"></script>
+<script src="pyq-index.js"></script>
 <script>
 (function(){
 'use strict';
@@ -444,7 +473,7 @@ var COLORS = {
 };
 var cfg = { pen: { c: COLORS.pen[0], s: 3 }, hl: { c: COLORS.hl[0], s: 18 } };
 var ann = {};                       // page number -> [stroke]
-var undoSt = [], redoSt = [];
+var undoSt = [], redoSt = [], hlNew = [], areaNew = [];
 var searchToken = 0, matches = [], curMatch = -1, query = '';
 var bookmarks = lsGet(K_BM, []);
 
@@ -478,6 +507,22 @@ try {
 } catch(e){}
 
 /* ---------------- loading ---------------- */
+/* Badi PDF (Google Drive) pehli baar app ke andar download hoti hai aur hamesha ke liye save rehti hai */
+function resolveFile(cb){
+  if(!/^remote:/.test(file || '')) return cb(file);
+  var R = (window.REMOTE_PDFS || {})[file.slice(7)];
+  var P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PdfFetch;
+  if(!R || !R.url){ $('msg').textContent = 'Is chapter ka Drive download link abhi set nahi hai.'; return; }
+  if(!P){ return cb(R.url); }
+  $('msg').textContent = 'Chapter download ho raha hai (sirf pehli baar)\u2026';
+  try { P.addListener('progress', function(e){ if(e && e.pct >= 0) $('msg').textContent = 'Download ho raha hai\u2026 ' + e.pct + '% (' + Math.round(e.done / 1048576) + ' MB) \u2013 sirf pehli baar'; else if(e) $('msg').textContent = 'Download ho raha hai\u2026 ' + Math.round(e.done / 1048576) + ' MB'; }); } catch(e){}
+  P.get({ name: R.name, url: R.url }).then(function(r){
+    cb(window.Capacitor.convertFileSrc ? window.Capacitor.convertFileSrc(r.path) : 'file://' + r.path);
+  }).catch(function(e){
+    var m = (e && (e.message || e.code)) || String(e);
+    $('msg').textContent = /not_public/.test(m) ? 'Drive file public nahi hai (Anyone with the link) ya PDF nahi hai.' : /net_|http_/.test(m) ? 'Internet nahi hai ya download fail hua. Net chalu karke dobara kholo.' : 'Download fail hua: ' + m;
+  });
+}
 function boot(tries){
   if(!file){ $('msg').textContent = 'Could not open this file.'; return; }
   if(!window.pdfjsLib){
@@ -485,7 +530,8 @@ function boot(tries){
     return setTimeout(function(){ boot(tries + 1); }, 100);
   }
   pdfjsLib.GlobalWorkerOptions.workerSrc = window.__pdfWorkerUrl;
-  var task = pdfjsLib.getDocument({ url: file, isEvalSupported: false, disableRange: true, wasmUrl: new URL('pdfjs-wasm/', location.href).href });
+  if(!boot.src){ resolveFile(function(s){ boot.src = s; boot(0); }); return; }
+  var task = pdfjsLib.getDocument({ url: boot.src, isEvalSupported: false, disableRange: true });
   task.onProgress = function(p){ if(p && p.total) $('msg').textContent = 'Loading… ' + Math.round(p.loaded / p.total * 100) + '%'; };
   task.promise.then(async function(doc){
     pdf = doc; N = doc.numPages;
@@ -1034,6 +1080,8 @@ function finishStroke(){
   for(var i = 0; i < s.p.length; i++) s.p[i] = Math.round(s.p[i] * 10000) / 10000;
   s.w = Math.round(s.w * 100000) / 100000;
   listFor(c.p.n).push(s);
+  if(s.k === 'h') hlNew.push({ n: c.p.n, s: s });
+  areaNew.push({ n: c.p.n, s: s }); if(areaNew.length > 40) areaNew.shift();
   pushUndo({ t: 'add', n: c.p.n, s: s });
   saveAnnSoon();
   if(s.k === 'h') attachHlText(c.p, s);
@@ -1110,14 +1158,14 @@ function enterAnnotate(){
   if(annotating) return;
   annotating = true; document.body.classList.add('annotating');
   if(!annVisible) setAnnVisible(true);
-  $('fab').hidden = true; $('pgnav').hidden = true; $('tools').hidden = false; $('saveBtn').hidden = false; $('pgInd').hidden = true; $('searchBtn').hidden = true; $('fullBtn').hidden = true;
+  $('fab').hidden = true; $('pgnav').hidden = true; $('tools').hidden = false; $('saveBtn').hidden = false; $('fcSaveBtn').hidden = false; $('aiAreaBtn').hidden = false; $('pgInd').hidden = true; $('searchBtn').hidden = true; $('fullBtn').hidden = true;
   syncTools();
   pushLayer('annotate', exitAnnotate);
 }
 function exitAnnotate(){
   annotating = false; document.body.classList.remove('annotating'); cancelStroke(); multi = 0;
   hidePop(); saveAnn();
-  $('fab').hidden = false; $('pgnav').hidden = false; $('tools').hidden = true; $('saveBtn').hidden = true; $('pgInd').hidden = false; $('searchBtn').hidden = false; $('fullBtn').hidden = false;
+  $('fab').hidden = false; $('pgnav').hidden = false; $('tools').hidden = true; $('saveBtn').hidden = true; $('fcSaveBtn').hidden = true; $('aiAreaBtn').hidden = true; $('pgInd').hidden = false; $('searchBtn').hidden = false; $('fullBtn').hidden = false;
 }
 $('fab').onclick = enterAnnotate;
 $('saveBtn').onclick = function(){ saveAnn(); toast('Annotations saved'); closeLayer('annotate'); };
@@ -1605,48 +1653,194 @@ function cropOf(c){
   var pad = (s.w || 0.02) * X * 0.5 + 4;
   x0 = Math.max(0, x0 * X - pad); x1 = Math.min(X, x1 * X + pad); y0 = Math.max(0, y0 * Y - pad); y1 = Math.min(Y, y1 * Y + pad);
   var w = Math.max(10, x1 - x0), h = Math.max(10, y1 - y0);
-  var sc = Math.min(3, 1400 / w, 2600 / h); sc = Math.max(sc, 1);
+  var sc = c.save ? Math.max(0.8, Math.min(2, 820 / w, 1600 / h)) : Math.max(Math.min(3, 1400 / w, 2600 / h), 1);
   var cv = document.createElement('canvas'); cv.width = Math.round(w * sc); cv.height = Math.round(h * sc);
   var vp = p.page.getViewport({ scale: sc });
   return p.page.render({ canvasContext: cv.getContext('2d'), viewport: vp, transform: [1, 0, 0, 1, -x0 * sc, -y0 * sc], background: '#ffffff' }).promise.then(function(){
-    c.img = cv.toDataURL('image/jpeg', 0.92); return c.img;
+    c.img = cv.toDataURL('image/jpeg', c.save ? 0.8 : 0.92); return c.img;
   }).catch(function(){ return null; });
 }
-var deck = [], deckTotal = 0, shown = false;
-function openCards(){
-  var jobs = [];
-  Object.keys(ann).forEach(function(k){
-    (ann[k] || []).forEach(function(s){ if(s.k === 'h' && !s.t){ var p = pages[(+k) - 1]; if(p) jobs.push(hlText(p, s).then(function(t){ if(t && t.length >= 4) s.t = t; }).catch(function(){})); } });
-  });
-  Promise.all(jobs).then(function(){
-    if(jobs.length) saveAnnSoon();
-    var seen = {}; deck = [];
-    Object.keys(ann).sort(function(a, b){ return a - b; }).forEach(function(k){
-      (ann[k] || []).forEach(function(s){ if(s.k === 'h' && s.t && s.t.length >= 12 && !seen[s.t]){ seen[s.t] = 1; deck.push({ n: +k, t: s.t, s: s }); } });
+/* ---- saved flashcards (icon next to Save) ---- */
+var CARDS_K = 'skc_cards';
+function cardsAll(){ try { var v = JSON.parse(localStorage.getItem(CARDS_K)); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+function cardsPut(a){ try { localStorage.setItem(CARDS_K, JSON.stringify(a)); return true; } catch(e){ return false; } }
+var fcBusy = false;
+async function saveFlashcards(){
+  if(fcBusy) return;
+  var live = hlNew.filter(function(x){ var l = ann[x.n]; return l && l.indexOf(x.s) >= 0; });
+  if(!live.length){
+    var al = areaNew.filter(function(x){ var l = ann[x.n]; return l && l.indexOf(x.s) >= 0; });
+    if(!al.length){ toast('Text par highlighter chalao ya pen/highlighter se hissa gher lo, phir ye icon dabao'); return; }
+    fcBusy = true; toast('Flashcard ban raha hai…');
+    try {
+      var an = al[al.length - 1].n; al = al.filter(function(x){ return x.n === an; });
+      var g = await areaGrab(al);
+      areaNew = areaNew.filter(function(x){ return al.indexOf(x) < 0; });
+      if(!g.img) toast('Flashcard nahi ban paya');
+      else { var all0 = cardsAll(); all0.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), f: file, ti: title, n: an, img: g.img, t: (g.t || '').slice(0, 900), ts: Date.now() }); toast(cardsPut(all0) ? 'Flashcard save ho gaya ✓' : 'Phone ki storage bhar gayi, purane flashcards delete karo'); }
+    } catch(e){ toast('Flashcard nahi ban paya'); }
+    fcBusy = false; return;
+  }
+  fcBusy = true; toast('Flashcard ban raha hai…');
+  try {
+    var by = {}; live.forEach(function(x){ (by[x.n] = by[x.n] || []).push(x.s); });
+    var all = cardsAll(), made = 0, failed = false;
+    for(var k of Object.keys(by)){
+      var n = +k, strokes = by[k], pts = [], w = 0, txt = [];
+      for(var s of strokes){
+        pts = pts.concat(s.p); w = Math.max(w, s.w || 0);
+        var t = s.t; if(!t){ try { t = await hlText(pages[n - 1], s); } catch(e){ t = ''; } }
+        if(t) txt.push(t);
+      }
+      var c = { n: n, s: { k: 'h', p: pts, w: w }, save: true };
+      var img = await cropOf(c);
+      if(!img){ failed = true; continue; }
+      all.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), f: file, ti: title, n: n, img: img, t: txt.join(' ').replace(/\s+/g, ' ').trim().slice(0, 900), ts: Date.now() });
+      made++;
+    }
+    if(made && !cardsPut(all)){ toast('Phone ki storage bhar gayi, purane flashcards delete karo'); fcBusy = false; return; }
+    hlNew = [];
+    toast(made ? (made > 1 ? made + ' flashcards save ho gaye' : 'Flashcard save ho gaya ✓') : (failed ? 'Flashcard nahi ban paya' : 'Kuch save nahi hua'));
+  } catch(e){ toast('Flashcard nahi ban paya'); }
+  fcBusy = false;
+}
+$('fcSaveBtn').onclick = saveFlashcards;
+/* ---- gher kar AI se pucho (pen / highlighter se gheri hui jagah ki tasveer AI ko jaati hai) ---- */
+var areaBusy = false;
+function areaText(p, x0, y0, x1, y1){
+  return ensureText(p).then(function(items){
+    var vp = p.page.getViewport({ scale: 1 }), out = '';
+    items.forEach(function(it, i){
+      var t = mult(vp.transform, it.transform), fh = Math.hypot(t[2], t[3]) || 10, cx = t[4] + (it.width || 0) / 2, cy = t[5] - fh * 0.3;
+      if(cx >= x0 && cx <= x1 && cy >= y0 && cy <= y1) out += it.str + gapSep(it, items[i + 1], t, fh, vp);
     });
-    deckTotal = deck.length; shown = false; renderCard();
-    openSheet('cardSheet', 'cards', plainClose('cardSheet'));
+    return out.replace(/\s+/g, ' ').trim();
   });
+}
+async function areaGrab(live){
+  var n = live[live.length - 1].n, pts = [], w = 0; live.forEach(function(x){ pts = pts.concat(x.s.p); w = Math.max(w, x.s.w || 0); });
+  var img = await cropOf({ n: n, s: { k: 'h', p: pts, w: Math.min(w, 0.01) }, save: true });
+  var p = pages[n - 1], vp1 = p.page.getViewport({ scale: 1 }), X = vp1.width, Y = vp1.height, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for(var i = 0; i + 1 < pts.length; i += 2){ x0 = Math.min(x0, pts[i]); x1 = Math.max(x1, pts[i]); y0 = Math.min(y0, pts[i + 1]); y1 = Math.max(y1, pts[i + 1]); }
+  var t = ''; try { t = await areaText(p, x0 * X, y0 * Y, x1 * X, y1 * Y); } catch(e){}
+  return { n: n, img: img, t: t };
+}
+async function askArea(){
+  if(areaBusy) return;
+  var live = areaNew.filter(function(x){ var l = ann[x.n]; return l && l.indexOf(x.s) >= 0; });
+  if(!live.length){ toast('Pen ya highlighter se jis hisse ke bare mein puchna hai use gher lo, phir ye icon dabao'); return; }
+  var n = live[live.length - 1].n; live = live.filter(function(x){ return x.n === n; });
+  areaBusy = true; toast('Ghera hua hissa AI ko bhej raha hoon…');
+  try {
+    var pts = [], w = 0; live.forEach(function(x){ pts = pts.concat(x.s.p); w = Math.max(w, x.s.w || 0); });
+    var c = { n: n, s: { k: 'h', p: pts, w: Math.min(w, 0.01) }, save: true };
+    var img = await cropOf(c);
+    var p = pages[n - 1], vp1 = p.page.getViewport({ scale: 1 }), X = vp1.width, Y = vp1.height, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for(var i = 0; i + 1 < pts.length; i += 2){ x0 = Math.min(x0, pts[i]); x1 = Math.max(x1, pts[i]); y0 = Math.min(y0, pts[i + 1]); y1 = Math.max(y1, pts[i + 1]); }
+    var txt = ''; try { txt = await areaText(p, x0 * X, y0 * Y, x1 * X, y1 * Y); } catch(e){}
+    areaNew = areaNew.filter(function(x){ return live.indexOf(x) < 0; });
+    if(!img){ toast('Hissa nahi ban paya, dobara gher kar dekho'); areaBusy = false; return; }
+    if(window.skcAskArea) window.skcAskArea({ n: n, img: img, t: txt });
+  } catch(e){ toast('Hissa AI ko nahi bhej paya'); }
+  areaBusy = false;
+}
+$('aiAreaBtn').onclick = askArea;
+var deck = [], di = 0;
+var fz = { i: 0, s: 1, x: 0, y: 0, bw: 0, bh: 0, ptr: {}, d0: 0, s0: 1, sx: 0, sy: 0, lx: 0, ly: 0, mv: false, pinch: false, tap: 0 };
+function fcFull(start){
+  var ov = document.getElementById('fcFull');
+  if(!ov){
+    ov = document.createElement('div'); ov.id = 'fcFull';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:80;background:#000;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none';
+    var bs = 'position:absolute;z-index:2;border:none;background:rgba(30,35,60,.78);color:#fff;font-size:26px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;';
+    ov.innerHTML = '<img id="fcFImg" draggable="false" style="position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;max-width:none;-webkit-user-drag:none">' +
+      '<button id="fcFX" style="' + bs + 'top:calc(12px + env(safe-area-inset-top));right:12px">&#10005;</button>' +
+      '<button id="fcFP" style="' + bs + 'left:10px;top:50%;margin-top:-23px">&#8249;</button><button id="fcFN" style="' + bs + 'right:10px;top:50%;margin-top:-23px">&#8250;</button>' +
+      '<div id="fcFC" style="position:absolute;z-index:2;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;color:#fff;font:600 13px sans-serif;text-shadow:0 1px 3px #000"></div>';
+    document.body.appendChild(ov);
+    var im = $('fcFImg');
+    im.onload = fzFit;
+    $('fcFX').onclick = function(){ closeLayer('cfull'); };
+    $('fcFP').onclick = function(e){ e.stopPropagation(); fzGo(-1); };
+    $('fcFN').onclick = function(e){ e.stopPropagation(); fzGo(1); };
+    ['fcFX', 'fcFP', 'fcFN'].forEach(function(id){ $(id).addEventListener('pointerdown', function(e){ e.stopPropagation(); }); });
+    ov.addEventListener('pointerdown', function(e){
+      try { ov.setPointerCapture(e.pointerId); } catch(_){}
+      fz.ptr[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(fz.ptr);
+      if(ids.length === 2){ var a = fz.ptr[ids[0]], b = fz.ptr[ids[1]]; fz.d0 = Math.hypot(a.x - b.x, a.y - b.y) || 1; fz.s0 = fz.s; fz.pinch = true; }
+      else { fz.sx = fz.lx = e.clientX; fz.sy = fz.ly = e.clientY; fz.mv = false; fz.pinch = false; }
+    });
+    ov.addEventListener('pointermove', function(e){
+      if(!fz.ptr[e.pointerId]) return; fz.ptr[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(fz.ptr);
+      if(ids.length >= 2){
+        var a = fz.ptr[ids[0]], b = fz.ptr[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        fzZoom(Math.max(1, Math.min(6, fz.s0 * d / fz.d0)), (a.x + b.x) / 2, (a.y + b.y) / 2); fz.mv = true;
+      } else if(!fz.pinch){
+        if(Math.abs(e.clientX - fz.sx) + Math.abs(e.clientY - fz.sy) > 8) fz.mv = true;
+        if(fz.s > 1.02){ fz.x += e.clientX - fz.lx; fz.y += e.clientY - fz.ly; fzApply(); }
+        fz.lx = e.clientX; fz.ly = e.clientY;
+      }
+    });
+    function up(e){
+      if(!fz.ptr[e.pointerId]) return; delete fz.ptr[e.pointerId];
+      if(Object.keys(fz.ptr).length) return;
+      if(fz.pinch){ fz.pinch = false; fzClamp(); return; }
+      var dx = e.clientX - fz.sx, dy = e.clientY - fz.sy;
+      if(fz.s <= 1.02 && Math.abs(dx) > 60 && Math.abs(dy) < Math.abs(dx)){ fzGo(dx < 0 ? 1 : -1); return; }
+      if(!fz.mv){
+        var now = Date.now();
+        if(now - fz.tap < 320){ fz.tap = 0; if(fz.s > 1.05) fzZoom(1, e.clientX, e.clientY); else fzZoom(2.8, e.clientX, e.clientY); fzClamp(); }
+        else fz.tap = now;
+      } else fzClamp();
+    }
+    ov.addEventListener('pointerup', up); ov.addEventListener('pointercancel', up);
+  }
+  fz.i = start; ov.hidden = false; ov.style.display = 'block';
+  pushLayer('cfull', function(){ ov.style.display = 'none'; di = fz.i; renderCard(); });
+  fzShow();
+}
+function fzShow(){ var c = deck[fz.i]; if(!c) return; $('fcFImg').src = c.img; $('fcFC').textContent = 'Card ' + (fz.i + 1) + ' / ' + deck.length + ' \u00b7 do ungli se zoom, double-tap, left/right swipe'; $('fcFP').style.display = fz.i ? 'flex' : 'none'; $('fcFN').style.display = fz.i < deck.length - 1 ? 'flex' : 'none'; }
+function fzGo(d){ var n = fz.i + d; if(n < 0 || n >= deck.length) return; fz.i = n; fzShow(); }
+function fzFit(){
+  var im = $('fcFImg'), W = innerWidth, H = innerHeight, nw = im.naturalWidth || 1, nh = im.naturalHeight || 1, k = Math.min(W / nw, H / nh);
+  fz.bw = nw * k; fz.bh = nh * k; im.style.width = fz.bw + 'px'; im.style.height = fz.bh + 'px'; fz.s = 1; fz.x = (W - fz.bw) / 2; fz.y = (H - fz.bh) / 2; fzApply();
+}
+function fzApply(){ $('fcFImg').style.transform = 'translate(' + fz.x + 'px,' + fz.y + 'px) scale(' + fz.s + ')'; }
+function fzZoom(ns, cx, cy){ var r = ns / fz.s; fz.x = cx - (cx - fz.x) * r; fz.y = cy - (cy - fz.y) * r; fz.s = ns; fzApply(); }
+function fzClamp(){
+  var W = innerWidth, H = innerHeight, w = fz.bw * fz.s, h = fz.bh * fz.s;
+  fz.x = w <= W ? (W - w) / 2 : Math.min(0, Math.max(W - w, fz.x)); fz.y = h <= H ? (H - h) / 2 : Math.min(0, Math.max(H - h, fz.y)); fzApply();
+}
+function openCards(){
+  deck = cardsAll().filter(function(c){ return c.f === file; }); di = 0; renderCard();
+  openSheet('cardSheet', 'cards', plainClose('cardSheet'));
 }
 function renderCard(){
   var box = $('cardBody');
-  if(!deckTotal){ box.innerHTML = '<div class="empty">Abhi koi highlight nahi mila.<br>Pencil dabakar highlighter se text par line khichiye, phir yahan card ban jayega.</div>'; return; }
-  if(!deck.length){ box.innerHTML = '<div class="empty">Sab cards ho gaye!</div><div class="row"><button class="go" id="fcAgain">Dobara shuru karo</button></div>'; $('fcAgain').onclick = function(){ openCardsAgain(); }; return; }
-  var c = deck[0], cl = clozeOf(c.t), idx = deckTotal - deck.length + 1;
-  var face = shown ? (cl ? cl.back : esc(c.t)) : (cl ? cl.front : '<span style="color:var(--soft)">Is page ke highlight ko yaad karne ki koshish kijiye, phir jawab dekhiye.</span>');
-  var imgHtml = '<div class="fcImg" id="fcImg">' + (c.img ? '<img src="' + c.img + '" alt="">' : '<span style="color:var(--soft);font-size:13px">Tasveer ban rahi hai…</span>') + '</div>';
-  box.innerHTML = '<div class="fcMeta"><span>Card ' + idx + ' / ' + deckTotal + '</span><span id="fcPg" style="cursor:pointer;text-decoration:underline">Page ' + c.n + '</span></div><div class="fc">' + imgHtml + (shown ? '<div class="fcTx">' + face + '</div>' : '') + '</div>' +
-    (shown ? '<div class="row"><button id="fcAgainOne">Phir se</button><button class="go" id="fcKnow">Yaad hai</button></div>' : '<div class="row"><button class="go" id="fcShow">Jawab dikhao</button></div>');
-  if(!c.img) cropOf(c).then(function(u){ var el = $('fcImg'); if(deck[0] !== c || !el) return; if(u) el.innerHTML = '<img src="' + u + '" alt="">'; else { el.remove(); var f = box.querySelector('.fc'); if(f && !shown) f.insertAdjacentHTML('beforeend', '<div class="fcTx">' + face + '</div>'); } });
-  else if(!c.img && false) {}
-  $('fcPg').onclick = function(){ closeLayer('cards'); setTimeout(function(){ goPage(c.n); }, 80); };
-  if(shown){
-    $('fcKnow').onclick = function(){ deck.shift(); shown = false; renderCard(); };
-    $('fcAgainOne').onclick = function(){ deck.push(deck.shift()); shown = false; renderCard(); };
-  } else $('fcShow').onclick = function(){ shown = true; renderCard(); };
+  if(!deck.length){ box.innerHTML = '<div class="empty">Abhi koi flashcard nahi.<br>Pencil dabao, highlighter se text par line khicho, phir upar Save ke bagal wala flashcard icon dabao.</div>'; return; }
+  if(di >= deck.length) di = deck.length - 1; if(di < 0) di = 0;
+  var c = deck[di];
+  box.innerHTML = '<div class="fcScroll"><div class="fcMeta"><span>Card ' + (di + 1) + ' / ' + deck.length + '</span><span id="fcPg" style="cursor:pointer;text-decoration:underline">Page ' + c.n + '</span></div>' +
+    '<div class="fc"><div class="fcImg"><img src="' + c.img + '" alt=""></div></div></div><div class="fcFoot">' +
+    '<div class="fcNav"><button id="fcPrev" aria-label="Pichla"' + (di ? '' : ' disabled') + '>&#8249;</button><span class="mid"><a id="fcDel" style="text-decoration:underline;cursor:pointer">Delete</a></span><button id="fcNext" aria-label="Agla"' + (di < deck.length - 1 ? '' : ' disabled') + '>&#8250;</button></div>' +
+    '<div class="fcAct"><button id="fcAsk"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Ask AI</button><button class="go" id="fcOpen"><svg viewBox="0 0 24 24"><path d="M4 5h6a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/></svg>Open book</button></div></div>';
+  var fim = box.querySelector('.fcImg img'); if(fim) fim.onclick = function(){ fcFull(di); };
+  var sc = box.querySelector('.fcScroll'), tx = 0, ty = 0;
+  sc.ontouchstart = function(e){ tx = e.touches[0].clientX; ty = e.touches[0].clientY; };
+  sc.ontouchend = function(e){ var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; if(Math.abs(dx) > 70 && Math.abs(dy) < 60){ if(dx < 0 && di < deck.length - 1){ di++; renderCard(); } else if(dx > 0 && di > 0){ di--; renderCard(); } } };
+  $('fcPrev').onclick = function(){ di--; renderCard(); };
+  $('fcNext').onclick = function(){ di++; renderCard(); };
+  $('fcPg').onclick = $('fcOpen').onclick = function(){ closeLayer('cards'); setTimeout(function(){ goPage(c.n); }, 80); };
+  $('fcAsk').onclick = function(){ closeLayer('cards'); setTimeout(function(){ if(window.skcAskCard) window.skcAskCard(c); }, 120); };
+  $('fcDel').onclick = function(){
+    if(!confirm('Ye flashcard delete karna hai?')) return;
+    cardsPut(cardsAll().filter(function(x){ return x.id !== c.id; })); deck.splice(di, 1); renderCard();
+  };
 }
-function openCardsAgain(){ var seen = {}; deck = []; Object.keys(ann).sort(function(a, b){ return a - b; }).forEach(function(k){ (ann[k] || []).forEach(function(s){ if(s.k === 'h' && s.t && s.t.length >= 12 && !seen[s.t]){ seen[s.t] = 1; deck.push({ n: +k, t: s.t, s: s }); } }); }); deckTotal = deck.length; shown = false; renderCard(); }
 $('mCards').onclick = menuThen(openCards);
+$('fcBack').onclick = function(){ closeLayer('cards'); };
 
 /* ---- read aloud ---- */
 var tts = { on: false, paused: false, n: 1, chunks: [], i: 0, tok: 0 };
@@ -1735,7 +1929,7 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
    Settings index.html ke Ask AI se share hoti hain (same phone storage)
    ===================================================================== */
 (function(){
-  var SK = 'chem_ai_settings', st = lsGet(SK, {}), busy = false, hist = [];
+  var SK = 'skc_ai_settings', st = lsGet(SK, {}), busy = false, hist = [];
   var G = null;
   try { if(window.Capacitor && window.Capacitor.isPluginAvailable && window.Capacitor.isPluginAvailable('Gemma')) G = window.Capacitor.Plugins.Gemma; } catch(e){ G = null; }
   var FALL = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.5-flash-lite'], chain = null, cool = {};
@@ -1746,7 +1940,7 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
   async function models(){
     if(vtx()) return ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest'];
     if(chain && Date.now() - chain.t < 6 * 3600e3) return chain.l;
-    var list = [], c = lsGet('chem_ai_models', null);
+    var list = [], c = lsGet('skc_ai_models', null);
     if(c && c.list && Date.now() - c.t < 24 * 3600e3) list = c.list;
     else {
       var r = null; try { r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': st.key } }); } catch(e){ r = null; }
@@ -1755,7 +1949,7 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
         (j.models || []).forEach(function(m){ var n = String(m.name || '').replace(/^models\//, ''), k = kind(n); if(k && (m.supportedGenerationMethods || []).indexOf('generateContent') > -1) f.push({ n: n, k: k }); });
         f.sort(function(a, b){ return b.k.v - a.k.v || a.k.lite - b.k.lite || a.k.pre - b.k.pre; });
         list = f.slice(0, 3).map(function(x){ return x.n; });
-        if(list.length) lsSet('chem_ai_models', { t: Date.now(), list: list });
+        if(list.length) lsSet('skc_ai_models', { t: Date.now(), list: list });
       } else if(r && (r.status === 400 || r.status === 401 || r.status === 403)){ var m2 = ''; try { m2 = (await r.json()).error.message; } catch(e){} throw new GE(r.status, m2); }
     }
     var out = []; list.concat(FALL).forEach(function(n){ if(out.indexOf(n) < 0) out.push(n); });
@@ -1771,45 +1965,72 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
       if(k === 'vertex') return ['https://aiplatform.googleapis.com/v1/publishers/google/models/' + enc(model) + ':streamGenerateContent?alt=sse&key=' + enc(st.key), json];
       return [gl, { 'Content-Type': 'application/json', 'x-goog-api-key': st.key }];
     }
-    var aq = vtx(), kinds = aq ? ['bearer', 'query', 'vertex'] : ['header'], mem = lsGet('chem_ai_auth', null);
+    var aq = vtx(), kinds = aq ? ['bearer', 'query', 'vertex'] : ['header'], mem = lsGet('skc_ai_auth', null);
     if(aq && mem && kinds.indexOf(mem) > -1) kinds = [mem].concat(kinds.filter(function(k){ return k !== mem; }));
     var lastRes = null, lastErr = null;
     for(var i = 0; i < kinds.length; i++){
       try {
         var r = req(kinds[i]), res = await fetch(r[0], { method: 'POST', headers: r[1], body: body });
         if(res.status === 401 || res.status === 403){ lastRes = res; continue; }
-        if(aq && res.ok) lsSet('chem_ai_auth', kinds[i]);
+        if(aq && res.ok) lsSet('skc_ai_auth', kinds[i]);
         return res;
       } catch(e){ lastErr = e; }
     }
     if(lastRes) return lastRes;
     throw lastErr;
   }
-  async function callG(model, sys, msgs, on){
-    var res = await postAuth(model, JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: msgs.map(function(m){ return { role: m.r === 'u' ? 'user' : 'model', parts: [{ text: m.t }] }; }), generationConfig: { temperature: 0.4, maxOutputTokens: 1400 } }));
+  function wto(p, ms){ return new Promise(function(ok, no){ var t = setTimeout(function(){ var e = new GE(0, 'Gemini ne der tak jawab nahi diya'); e.timeout = true; no(e); }, ms); p.then(function(v){ clearTimeout(t); ok(v); }, function(e){ clearTimeout(t); no(e); }); }); }
+  async function callG1(model, sys, msgs, on){
+    var fin = '';
+    function mk(think){
+      var gc = { temperature: 0.4, maxOutputTokens: 4096 };
+      if(think) gc.thinkingConfig = /gemini-3/.test(model) ? { thinkingLevel: 'minimal' } : { thinkingBudget: 0 };
+      return JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: msgs.map(function(m){ var pt = [{ text: m.t }]; if(m.i) pt.push({ inlineData: { mimeType: m.mime || 'image/jpeg', data: m.i } }); return { role: m.r === 'u' ? 'user' : 'model', parts: pt }; }), generationConfig: gc });
+    }
+    var res = await wto(postAuth(model, mk(true)), 12000);
+    if(res.status === 400){ var r2 = await wto(postAuth(model, mk(false)), 12000); if(r2.ok) res = r2; }
     if(!res.ok){ var msg = ''; try { msg = (await res.json()).error.message; } catch(e){} throw new GE(res.status, msg); }
     var full = '';
-    if(!res.body || !res.body.getReader){ try { JSON.parse(await res.text()).forEach(function(x){ full += gtxt(x); }); } catch(e){} if(full) on(full); }
+    if(!res.body || !res.body.getReader){ try { JSON.parse(await res.text()).forEach(function(x){ full += gtxt(x); }); } catch(e){} if(full){ on(full); fin = 'STOP'; } }
     else {
       var rd = res.body.getReader(), dec = new TextDecoder(), buf = '';
       for(;;){
-        var x = await rd.read(); if(x.done) break; buf += dec.decode(x.value, { stream: true }); var i;
+        var x; try { x = await wto(rd.read(), 20000); } catch(te){ try { rd.cancel(); } catch(_){} if(full){ fin = 'CUT'; break; } throw te; } if(x.done) break; buf += dec.decode(x.value, { stream: true }); var i;
         while((i = buf.indexOf('\n')) > -1){
           var line = buf.slice(0, i).replace(/\r$/, '').trim(); buf = buf.slice(i + 1);
           if(line.indexOf('data:') !== 0) continue; var d = line.slice(5).trim(); if(!d || d === '[DONE]') continue;
-          try { var t = gtxt(JSON.parse(d)); if(t){ full += t; on(full); } } catch(e){}
+          try { var jj = JSON.parse(d), t = gtxt(jj), c0 = jj && jj.candidates && jj.candidates[0]; if(c0 && c0.finishReason) fin = c0.finishReason; if(t){ full += t; on(full); } } catch(e){}
         }
       }
     }
     if(!full) throw new GE(0, 'Khaali jawab aaya.');
+    return { t: full, fin: fin };
+  }
+  function looksCut(t){ var L = String(t).trim().split('\n').pop().trim(); if(!L) return false; return (/^(#{1,4}\s|\*\*|\d+\.\s)/.test(L) && L.length < 90 && !/[.!?\u0964)]\s*$/.test(L.replace(/\([^)]*\)\s*$/, ''))) || /[:=,(\-\u2013\u2014]$/.test(L) || /^-{3,}$/.test(L) || /\(Total\s*=\s*\d+\)\**$/.test(L); }
+  async function callG(model, sys, msgs, on){
+    var r = await callG1(model, sys, msgs, on), full = r.t, n = 0;
+    while((r.fin !== 'STOP' || looksCut(full)) && n++ < 3){
+      var base = full;
+      try {
+        r = await callG1(model, sys, msgs.concat([{ r: 'a', t: base }, { r: 'u', t: 'Tumhara pichla jawab beech mein ruk gaya. Bilkul wahin se aage likho jahan ruke the. Pehle ka hissa dobara mat likho. Agar jawab pehle hi poora ho chuka hai to sirf DONE likho.' }]), function(t){ on(base + (/\s$/.test(base) ? '' : ' ') + t); });
+      } catch(e){ break; }
+      if(/^\s*DONE\W*$/.test(r.t)) break;
+      full = base + (/\s$/.test(base) ? '' : ' ') + r.t;
+    }
     return full;
   }
   async function gemini(sys, msgs, on){
-    var ms = await models(), av = ms.filter(function(m){ return !(cool[m] > Date.now()); }), last = null;
+    try { return await gemini1(sys, msgs, on); }
+    catch(e){ if(e instanceof GE && (e.status === 503 || e.status === 500 || e.status === 429)){ await new Promise(function(ok){ setTimeout(ok, 2500); }); return await gemini1(sys, msgs, on); } throw e; }
+  }
+  async function gemini1(sys, msgs, on){
+    var ms = await models(), av = ms.filter(function(m){ return !(cool[m] > Date.now()); }), last = null, tmo = 0;
     if(!av.length){ cool = {}; av = ms; }
+    function rk(m){ return (/lite/.test(m) ? 0 : 1) + (/preview|exp/.test(m) ? 4 : 0) + (/latest/.test(m) ? 0.5 : 0); }
+    av = av.slice().sort(function(a, b){ return rk(a) - rk(b); });
     for(var i = 0; i < av.length; i++){
       try { return { t: await callG(av[i], sys, msgs, on), m: av[i] }; }
-      catch(e){ last = e; if(!(e instanceof GE) || keyErr(e)) throw e; if(e.status === 429 || e.status === 503) cool[av[i]] = Date.now() + 60000; }
+      catch(e){ last = e; if(!(e instanceof GE) || keyErr(e)) throw e; if(e.status === 429 || e.status === 503) cool[av[i]] = Date.now() + 60000; if(e.timeout){ cool[av[i]] = Date.now() + 90000; if(++tmo >= 2) throw e; } }
     }
     throw last || new GE(0, 'Koi model available nahi.');
   }
@@ -1817,23 +2038,26 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
     if(e instanceof GE){
       if(keyErr(e)) return (e.status === 400 ? 'Gemini API key galat lag rahi hai. Home page ke Ask AI > Settings mein check karo.' : 'Gemini ne key allow nahi ki (' + e.status + '). Naya key aistudio.google.com/apikey se banao.') + (e.msg ? '\n\nGoogle ka message: ' + e.msg.slice(0, 220) : '');
       if(e.status === 429) return 'Gemini ki free limit abhi poori ho gayi hai. Thodi der baad try karo.';
+      if(e.status === 503 || e.status === 500) return 'Gemini ke server par abhi bahut load hai (error ' + e.status + '). Isme app ya aapki key ki galti nahi hai. App ne apne aap 2 baar try kar liya; 1-2 minute baad dobara bhejo, ya Settings mein Gemma (offline) chuno.';
       return 'Gemini se jawab nahi aaya' + (e.status ? ' (' + e.status + ')' : '') + '.';
     }
     return e && e.message ? e.message : 'Internet ya Gemini se connect nahi ho paya.';
   }
   async function gemma(prompt){
     if(!G) throw new Error('Offline Gemma sirf installed app mein chalta hai.');
-    var s = await G.status();
-    if(!(s.hasModel || s.installed)) throw new Error('Gemma model abhi set nahi hai. Home page > Ask AI > Settings se model chuno.');
-    if(!s.loaded) await G.load();
+    var mid = actId(), s = await G.status({ id: mid });
+    if(!s.hasModel) throw new Error('Offline AI model abhi set nahi hai. Home page > Ask AI > Settings se model download karo.');
+    if(!s.loaded) await G.load({ id: mid });
     var r = await G.generate({ prompt: prompt });
-    return String(r.text || '').replace(/<end_of_turn>[\s\S]*$/, '').trim();
+    return String(r.text || '').replace(/<(?:end_of_turn|\|im_end\|)>[\s\S]*$/, '').trim();
   }
-  async function hasGemma(){ if(!G) return false; try { var gs = await G.status(); return !!(gs.hasModel || gs.installed); } catch(e){ return false; } }
+  function actId(){ try { return localStorage.getItem('skc_off_model') || 'gemma'; } catch(e){ return 'gemma'; } }
+  function gprompt(sys, user){ return actId() === 'qwen15' ? '<|im_start|>system\n' + sys + '<|im_end|>\n<|im_start|>user\n' + user + '<|im_end|>\n<|im_start|>assistant\n' : '<start_of_turn>user\n' + sys + '\n\n' + user + '<end_of_turn>\n<start_of_turn>model\n'; }
+  async function hasGemma(){ if(!G) return false; try { return !!(await G.status({ id: actId() })).hasModel; } catch(e){ return false; } }
 
   /* ---- page text ---- */
-  async function ctxText(max){
-    var n = curPage(), out = '';
+  async function ctxText(max, pn){
+    var n = pn || curPage(), out = '';
     try { out = await pageSpeechText(pages[n - 1]); } catch(e){ out = ''; }
     if(out.length < max * 0.6 && n < N){ try { out += ' ' + await pageSpeechText(pages[n]); } catch(e){} }
     return out.slice(0, max);
@@ -1929,7 +2153,7 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
   function add(role, text){ var d = document.createElement('div'); d.className = 'aiM ' + role; if(role === 'u') d.textContent = text; else d.innerHTML = md(text); msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
   function chips(){
     var box = $('aiChips'); box.innerHTML = '';
-    ['Is page ka concept samjhao', 'Important points', 'Ek example do', 'Short notes banao', 'Common mistakes'].forEach(function(t){
+    ['Is page ka concept samjhao', 'Important formulas', 'Ek example do', 'Short notes banao', 'Common mistakes'].forEach(function(t){
       var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = function(){ ta.value = t; ask(); }; box.appendChild(b);
     });
   }
@@ -1944,12 +2168,193 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
   $('aiClr').onclick = function(){ if(busy) return; hist = []; msgs.innerHTML = ''; add('a', 'Chat saaf ho gayi. Naya sawal pucho.'); };
   ta.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); ask(); } });
   ta.addEventListener('input', function(){ ta.style.height = '46px'; ta.style.height = Math.min(ta.scrollHeight, 110) + 'px'; });
-  go.onclick = ask;
+  go.onclick = function(){ ask(); };
+  var askLbl = '', pend = null;
+  function pendShow(){
+    var b = $('aiPend');
+    if(!b){ b = document.createElement('div'); b.id = 'aiPend'; b.style.cssText = 'flex:none;align-items:center;gap:8px;padding:6px 8px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06)'; ta.parentNode.parentNode.insertBefore(b, ta.parentNode); }
+    if(!pend){ b.style.display = 'none'; ta.placeholder = 'Is page ke bare mein pucho…'; return; }
+    b.style.display = 'flex'; ta.placeholder = 'Is image ke bare mein kya puchna hai? (khali chhodo to samjha dunga)';
+    b.innerHTML = '<img alt="" src="' + pend.img + '" style="height:56px;max-width:96px;object-fit:contain;background:#fff;border-radius:8px"><span style="flex:1;font-size:12.5px;color:var(--soft)">' + esc(pend.lbl) + ' — neeche apna sawal likho aur bhejo</span><button type="button" id="aiPendX" style="width:30px;height:30px;border-radius:50%;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:16px">&#10005;</button>';
+    $('aiPendX').onclick = function(){ pend = null; pendShow(); };
+  }
+  function setPend(p){ pend = p; openAI(); pendShow(); setTimeout(function(){ try { ta.focus(); } catch(e){} }, 350); }
+  window.skcAskArea = function(c){ setPend({ img: c.img, n: c.n, t: c.t, lbl: 'Ghera hua hissa (page ' + c.n + ')', def: 'Maine PDF mein ye hissa gher kar select kiya hai.' }); };
+  window.skcAskCard = function(c){ setPend({ img: c.img, n: c.n, t: c.t, lbl: 'Flashcard (page ' + c.n + ')', def: 'Ye flashcard (PDF ka save kiya hua hissa) hai.' }); };
+  function addMsg(role, t){ var d = add(role === 'ai' ? 'a' : 'u', ''); if(role === 'ai') d.innerHTML = t; else d.textContent = t; return d; }
+  function scrollEnd(){ msgs.scrollTop = msgs.scrollHeight; }
+  /* ===== NEET PYQ (biology): chapter / year se purane sawal, offline ===== */
+  var PQ = window.PYQ_IDX || null, PQIMG = null;
+  function viewIds(){ var t = String(title).replace(/^.*?Ch\s*\d+\s*[\u00b7\-:]\s*/i, ''); return pqChapters(t); }
+  var PQ_STOP = new Set('the and for with this that kya hai hain mein se ka ki ke ko ne par aur jo konsa konse kaun kaise sawal sawaal question questions paper neet pyq batao bata dikhao dikha bhejo bhej aaya aaye aayi wala wale wali which what from are was chapter topic liye list sabhi saare sare all show give physics gaya gaye tha thi the pucha puchha puche kitne kitna ab tak abhi pehle pichle previous year years'.split(' '));
+  function pqTok(t) { return (String(t).toLowerCase().match(/[a-z0-9]+/g) || []).filter(function (w) { return w.length > 2 && !PQ_STOP.has(w) && !/^20\d\d$/.test(w); }); }
+  function pqNorm(t) { return String(t).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function pqChapters(text) {
+    var q = pqTok(text); if (!q.length) return []; var x = pqNorm(text), out = [];
+    Object.keys(PQ.chapters).forEach(function (id) {
+      var c = PQ.chapters[id], nmn = pqNorm(c[0]), nw = nmn.split(' '), as = new Set(pqTok(c[0] + ' ' + c[1])), sc = 0;
+      q.forEach(function (w) { if (as.has(w)) sc += (nw.indexOf(w) >= 0 || w.length >= 5) ? 2 : 1; });
+      if (sc && x.indexOf(nmn) >= 0) sc += 4;
+      if (sc) out.push({ id: id, sc: sc });
+    });
+    out.sort(function (a, b) { return b.sc - a.sc; });
+    if (!out.length) return [];
+    var top = out[0].sc; return out.filter(function (o) { return o.sc >= Math.max(2, top * 0.7); }).slice(0, 4).map(function (o) { return o.id; });
+  }
+  function pqPapers(t) {
+    var x = t.toLowerCase(), y = (x.match(/\b(20(?:1[1-9]|2[0-6]))\b/) || [])[1];
+    if (!y) { var m2 = x.match(/\b(?:neet|aipmt|pyq)\s?'?(1[1-9]|2[0-6])\b/); if (m2) y = '20' + m2[1]; }
+    if (!y) { if (/re-?\s?neet/.test(x)) return [0]; return null; }
+    var r = [];
+    PQ.papers.forEach(function (p, i) { if (p.t.indexOf(y) >= 0) r.push(i); });
+    if (!r.length) return null;
+    function pick(re) { var f = r.filter(function (i) { return re.test(PQ.papers[i].t.toLowerCase()); }); return f.length ? f : null; }
+    var f;
+    if (y === '2026') { if (/\bjune?\b|\bjun\b|re-?\s?neet/.test(x)) return [0]; if (/\bmay\b/.test(x)) return [1]; return r; }
+    if (/re-?\s?aipmt|re\s?-?\s?neet/.test(x) && (f = pick(/re-/))) return f;
+    if (/manipur/.test(x) && (f = pick(/manipur/))) return f;
+    if (/corona|covid/.test(x) && (f = pick(/corona/))) return f;
+    if (/odisha|orissa|karnataka/.test(x) && (f = pick(/odisha/))) return f;
+    if (/phase\s?-?\s?1|phase\s?-?\s?i\b|first phase/.test(x) && (f = pick(/phase 1/))) return f;
+    if (/phase\s?-?\s?2|phase\s?-?\s?ii\b|second phase/.test(x) && (f = pick(/phase 2/))) return f;
+    if (/prelim/.test(x) && (f = pick(/prelim/))) return f;
+    if (/\bmains?\b/.test(x) && (f = pick(/mains/))) return f;
+    return r;
+  }
+  function pqIntent(q) {
+    if (!PQ) return false;
+    var strong = /\b(pyq|pyqs|neet|aipmt|previous|pichh?le|puch+a|puch+e|pooch+a|pooch+e|kitne|20(1|2)\d)\b|\bq\s?\d+/i.test(q);
+    var qw = /\b(question|questions|sawal|sawaal|prashn|paper)\b/i.test(q);
+    var qn = /\bq\s?\d+/i.test(q) && /20(1|2)\d/.test(q);
+    if (!qn && !(strong && (qw || /\b(pyq|neet|aipmt|puch+a|puch+e|kitne)\b/i.test(q)))) return false;
+    if (/samjh|explain|derive|formula|proof|kyun|kaise|\bwhy\b|\bhow\b|solve|hal kar/i.test(q) && !/\b(pyq|neet|aipmt|pichh?le|previous|puch+a|puch+e|kitne|20(1|2)\d)\b/i.test(q)) return false;
+    return true;
+  }
+  var PQPAPER = {};
+  function pqLoadPaper(pi) {
+    if (!PQPAPER[pi]) PQPAPER[pi] = fetch('pyq/p' + pi + '.json').then(function (r) { if (!r.ok) throw new Error('pyq/p' + pi + '.json nahi mili'); return r.json(); }).then(function (j) { PQIMG = PQIMG || {}; for (var k in j) PQIMG[k] = j[k]; return j; }).catch(function (e) { PQPAPER[pi] = null; throw e; });
+    return PQPAPER[pi];
+  }
+  function pqLoadFor(list) {
+    var seen = {}, ps = []; list.forEach(function (pi) { if (!seen[pi]) { seen[pi] = 1; ps.push(pqLoadPaper(pi)); } });
+    return Promise.all(ps).then(function () { return PQIMG || {}; });
+  }
+  function pqBot(html) { var el = addMsg('ai', ''); el.innerHTML = html; scrollEnd(); return el; }
+  function pqHits(ids, papers) {
+    var res = []; (papers || PQ.papers.map(function (_, i) { return i; })).forEach(function (pi) { var m = PQ.papers[pi].q; Object.keys(m).forEach(function (n) { if (!ids || m[n].some(function (c) { return ids.indexOf(c) >= 0; })) res.push({ pi: pi, n: +n }); }); });
+    return res.sort(function (a, b) { return b.pi === a.pi ? a.n - b.n : a.pi - b.pi; });
+  }
+  async function pqShow(hits, off) {
+    var sl = hits.slice(off), data = await pqLoadFor(sl.map(function (h) { return h.pi; }));
+    sl.forEach(function (h) {
+      var d = data[h.pi + ':' + h.n]; if (!d) return;
+      var cn = PQ.papers[h.pi].q[h.n].map(function (c) { return PQ.chapters[c][0]; }).join(', ');
+      var el = pqBot('<div class="pyqh"><b>' + esc(PQ.papers[h.pi].t) + '</b> · Q' + h.n + ' · ' + esc(cn) + pqTopicLbl(h) + '</div><img class="qimg" alt="Q' + h.n + '" src="data:image/webp;base64,' + d.i + '"><div class="pyqb"><button data-a>✅ Answer</button><button data-e>💡 Samjhao</button></div>');
+      var a = el.querySelector('[data-a]'), e = el.querySelector('[data-e]');
+      a.onclick = function () { a.remove(); var t = !d.a ? 'Is sawal ki answer key yahan available nahi hai (bonus/dropped ya unclear).' : d.a === 'drop' ? 'Ye sawal NTA ne <b>drop</b> kiya tha (sabko marks mile).' : 'Sahi answer: <b>Option ' + d.a + '</b>' + (d.b ? ' (Option ' + d.b + ' bhi sahi maana gaya)' : ''); el.insertAdjacentHTML('beforeend', '<div class="pyqa">' + t + '</div>'); var ax = el.lastElementChild; if (ax) ax.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+      e.onclick = async function () {
+        if (!(st && st.key)) { el.insertAdjacentHTML('beforeend', '<div class="pyqa">Samjhane ke liye internet aur ⚙ Settings mein Gemini key chahiye.</div>'); return; }
+        e.remove(); var x = document.createElement('div'); x.className = 'pyqa'; x.textContent = 'Samjha raha hoon…'; el.appendChild(x); x.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        try {
+          var g = await gemini(RULES, [{ r: 'u', t: 'Photo mein NEET ka ek biology sawal hai.' + ((d.a === 'drop' || !d.a) ? '' : ' NTA answer key ke mutabik sahi option: ' + d.a + '.') + ' Simple Hinglish mein step-by-step samjhao ki ye option kyun sahi hai, zaroori formula likho. Sahi option badalna mat.', i: d.i, mime: 'image/webp' }], function (t) { x.innerHTML = md(t); });
+          x.innerHTML = md(g.t);
+        } catch (er) { x.textContent = '⚠ ' + (er && er.message || 'Jawab nahi aaya'); }
+      };
+    });
+    var left = hits.length - off - sl.length;
+    if (left > 0) { var more = pqBot('<div class="pyqb"><button>➕ Aur dikhao (' + left + ' baaki)</button></div>'); more.querySelector('button').onclick = function () { more.remove(); pqShow(hits, off + 5); }; }
+  }
+  /* ===== topic-level PYQ (YDSE, Krebs cycle...) + "recent PYQ" suggestion ===== */
+  function pqTopics(text) {
+    var q = pqTok(text); if (!q.length || !PQ || !PQ.topics) return [];
+    if (!PQ._tw) { PQ._tw = {}; Object.keys(PQ.topics).forEach(function (id) { var t = PQ.topics[id]; new Set(pqTok(t[0] + ' ' + t[1])).forEach(function (w) { PQ._tw[w] = (PQ._tw[w] || 0) + 1; }); }); }
+    var out = [], x = pqNorm(text);
+    Object.keys(PQ.topics).forEach(function (id) {
+      var t = PQ.topics[id], nw = pqNorm(t[0]).split(' '), as = new Set(pqTok(t[0] + ' ' + t[1])), sc = 0, cw = new Set(pqTok(PQ.chapters[t[2]][0] + ' ' + PQ.chapters[t[2]][1])), chn = new Set(pqTok(PQ.chapters[t[2]][0])), nmn = pqNorm(t[0]);
+      q.forEach(function (w) { if (as.has(w) && !(cw.has(w) && !(nw.indexOf(w) >= 0 && !chn.has(w)) && nmn !== w)) { var n = PQ._tw[w]; sc += (n <= 2 ? 2 : n <= 5 ? 1 : 0.3) + (nw.indexOf(w) >= 0 ? 0.5 : 0); } });
+      if (sc >= 2) out.push({ id: id, sc: sc });
+    });
+    if (!out.length) return [];
+    out.sort(function (a, b) { return b.sc - a.sc; });
+    var top = out[0].sc;
+    return out.filter(function (o) { return o.sc >= top * 0.8; }).slice(0, 3).map(function (o) { return o.id; });
+  }
+  function pqTNames(tids) { return tids.map(function (t) { return PQ.topics[t][0]; }).join(' / '); }
+  function pqTopicLbl(h) { var g = PQ.tags && PQ.tags[h.pi + ':' + h.n]; return g && g.length ? ' · 🔖 ' + g.map(function (t) { return PQ.topics[t] ? PQ.topics[t][0] : t; }).join(', ') : ''; }
+  function pqHitsT(tids, papers) {
+    var res = []; (papers || PQ.papers.map(function (_, i) { return i; })).forEach(function (pi) { Object.keys(PQ.papers[pi].q).forEach(function (n) { var g = PQ.tags[pi + ':' + n]; if (g && g.some(function (t) { return tids.indexOf(t) >= 0; })) res.push({ pi: pi, n: +n }); }); });
+    return res.sort(function (a, b) { return b.pi === a.pi ? a.n - b.n : a.pi - b.pi; });
+  }
+  async function pqTopicOut(tids, papers) {
+    var hits = pqHitsT(tids, papers), nm = pqTNames(tids), pn = papers ? papers.map(function (p) { return PQ.papers[p].t; }).join(' + ') : '';
+    if (!hits.length) {
+      var any = papers ? pqHitsT(tids, null) : [], chs = []; tids.forEach(function (t) { if (chs.indexOf(PQ.topics[t][2]) < 0) chs.push(PQ.topics[t][2]); });
+      var el = pqBot('<b>' + esc(nm) + '</b>: ' + (papers ? esc(pn) + ' mein is topic ka koi sawal nahi mila.' : 'is topic ka koi sawal nahi mila.') + (any.length ? ' Baaki saalon mein ' + any.length + ' sawal hain.' : '') + '<div class="pyqb">' + (any.length ? '<button data-k="all">Sab saal ke ' + esc(nm) + ' sawal</button>' : '') + '<button data-k="ch">Poore chapter ke sawal' + (papers ? ' (' + esc(pn) + ')' : '') + '</button></div>');
+      el.querySelector('[data-k=ch]').onclick = function () { pqChapterOut(chs, papers); };
+      var ab = el.querySelector('[data-k=all]'); if (ab) ab.onclick = function () { pqTopicOut(tids, null); };
+      return;
+    }
+    var per = {}; hits.forEach(function (h) { per[h.pi] = (per[h.pi] || 0) + 1; });
+    pqBot('<b>' + esc(nm) + '</b>: ' + hits.length + ' sawal mile — ' + Object.keys(per).map(function (p) { return esc(PQ.papers[p].t) + ': ' + per[p]; }).join(', ') + ' <small>(offline, naye saal pehle)</small><div class="pyqh" style="margin-top:4px">Topic sawal ke text se pehchana gaya hai; image/formula-only sawal chhoot sakte hain — wo chapter search se mil jayenge.</div>');
+    await pqShow(hits, 0);
+  }
+  function pqSuggest(bubble, q, ch) {
+    if (!PQ || !bubble || bubble.classList.contains('err')) return;
+    var tids = pqTopics(q), ids = [], nm = '';
+    if (tids.length) { if (!pqHitsT(tids, null).length) tids = []; }
+    if (tids.length) nm = pqTNames(tids);
+    else { ids = pqChapters(q); if (!ids.length) ids = viewIds(); if (!ids.length || !pqHits(ids, null).length) return; nm = ids.slice(0, 2).map(function (c) { return PQ.chapters[c][0]; }).join(' / '); }
+    var d = document.createElement('div'); d.className = 'pyqb'; d.innerHTML = '<button>📝 ' + esc(nm) + ' ke recent saal ke PYQ dekhna chahte ho?</button>';
+    bubble.appendChild(d);
+    d.querySelector('button').onclick = function () {
+      d.remove(); addMsg('user', nm + ' ke recent PYQ dikhao');
+      (tids.length ? pqTopicOut(tids, null) : pqChapterOut(ids, null)).then(function () { scrollEnd(); }).catch(function (e) { addMsg('ai', '⚠ PYQ nahi nikal paaya: ' + (e && e.message || e), { err: true }); });
+    };
+    scrollEnd();
+  }
+  async function pqAsk(q, ch) {
+    if (!pqIntent(q)) return false;
+    var papers = pqPapers(q), ids = pqChapters(q), nums = [];
+    var m = q.match(/\bq\s?(\d{1,3})\b/ig); if (m) m.forEach(function (x) { nums.push(+x.replace(/\D/g, '')); });
+    var tids = pqTopics(q);
+    if (tids.length && !(nums.length && papers)) { await pqTopicOut(tids, papers); return true; }
+    if (!ids.length) ids = viewIds();
+    var pn = papers ? papers.map(function (p) { return PQ.papers[p].t; }).join(' + ') : 'sab papers (2011–2026)';
+    if (!ids.length && nums.length && papers) {
+      var hs = []; papers.forEach(function (pi) { nums.forEach(function (n) { if (PQ.papers[pi].q[n]) hs.push({ pi: pi, n: n }); }); });
+      if (!hs.length) { pqBot('Biology ke sawal paper ke hisaab se Q1/Q46/Q91 se Q180/200 tak alag-alag numbering mein hain. Q number ke saath saal bhi likho (jaise NEET 2024 Q150). Physics/Chemistry yahan nahi hain.'); return true; }
+      await pqShow(hs, 0); return true;
+    }
+    if (!ids.length) {
+      var all = pqHits(null, papers), cnt = {}; all.forEach(function (h) { PQ.papers[h.pi].q[h.n].forEach(function (c) { cnt[c] = (cnt[c] || 0) + 1; }); });
+      var el = pqBot('<b>' + esc(pn) + '</b>: biology ke ' + all.length + ' sawal. Chapter chuno 👇<div class="pyqb">' + Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).map(function (c) { return '<button data-c="' + c + '">' + esc(PQ.chapters[c][0]) + ' (' + cnt[c] + ')</button>'; }).join('') + '</div>');
+      el.querySelectorAll('button').forEach(function (b) { b.onclick = function () { var c = b.dataset.c; pqChapterOut([c], papers); }; });
+      return true;
+    }
+    await pqChapterOut(ids, papers); return true;
+  }
+  async function pqChapterOut(ids, papers) {
+    var hits = pqHits(ids, papers), nm = ids.map(function (c) { return PQ.chapters[c][0]; }).join(' / ');
+    if (!hits.length) { pqBot('<b>' + esc(nm) + '</b> ka koi sawal nahi mila' + (papers ? ' (' + esc(papers.map(function (p) { return PQ.papers[p].t; }).join(' + ')) + ' mein).' : '.')); return; }
+    var per = {}; hits.forEach(function (h) { per[h.pi] = (per[h.pi] || 0) + 1; });
+    pqBot('<b>' + esc(nm) + '</b>: ' + hits.length + ' sawal mile — ' + Object.keys(per).map(function (p) { return esc(PQ.papers[p].t) + ': ' + per[p]; }).join(', ') + ' <small>(offline)</small><div class="pyqh" style="margin-top:4px">2011 se 2026 tak ke papers ka index hai.</div>');
+    await pqShow(hits, 0);
+  }
 
-  async function ask(){
-    var q = ta.value.trim(); if(!q || busy) return;
+  async function ask(qq, img, pn){
+    if(busy) return;
+    var fromP = false, uq = '';
+    if(typeof qq !== 'string' && pend){ fromP = true; uq = ta.value.trim(); img = String(pend.img).split(',')[1]; pn = pend.n; askLbl = pend.lbl; qq = pend.def + (uq ? '\n\nStudent ka sawal: ' + uq : ' Step by step simple Hinglish mein samjhao.') + (pend.t ? '\nHisse ka text: "' + pend.t.slice(0, 700) + '"' : ''); pend = null; pendShow(); }
+    var q = (typeof qq === 'string' ? qq : ta.value).trim(); if(!q || busy) return;
     ta.value = ''; ta.style.height = '46px'; head();
-    add('u', q); st = lsGet(SK, {}); busy = true; go.disabled = true;
+    var ubb = add('u', fromP ? (askLbl + (uq ? ' \u2014 ' + uq : '')) : (typeof qq === 'string' && img ? (askLbl || 'Flashcard (page ' + pn + ') \u2014 Ask AI') : q));
+    if(img && ubb){ var ti = document.createElement('img'); ti.src = 'data:image/jpeg;base64,' + img; ti.style.cssText = 'display:block;max-width:100%;max-height:150px;margin-bottom:6px;border-radius:8px;background:#fff'; ubb.insertBefore(ti, ubb.firstChild); }
+    st = lsGet(SK, {}); busy = true; go.disabled = true;
+    if(!img && !fromP){
+      var pqd = false;
+      try { pqd = await pqAsk(q); } catch(pe){ add('a', '\u26a0 PYQ nahi nikal paaya: ' + (pe && pe.message || pe)); pqd = true; }
+      if(pqd){ busy = false; go.disabled = false; msgs.scrollTop = msgs.scrollHeight; return; }
+    }
     var bub = add('a', ''); bub.innerHTML = '<span style="color:var(--soft)">Soch raha hun…</span>';
     var on = function(t){ bub.innerHTML = md(t); msgs.scrollTop = msgs.scrollHeight; };
     var mode = st.mode || 'auto', online = navigator.onLine !== false, eng = 'none';
@@ -1964,19 +2369,20 @@ setTimeout(function(){ if(pages.length) savePos(); }, 1500);
         var past = hist.slice(-6), label = '', ans = '';
         if(eng === 'gemini'){
           try {
-            var page = await ctxText(7000);
-            var sys = RULES + '\n\nChapter: ' + title + ' | Page ' + curPage() + '\nPAGE TEXT:\n' + (page || '(is page ka text nahi mila - shayad scanned image hai)');
-            var g = await gemini(sys, past.concat([{ r: 'u', t: q }]), on); ans = g.t; label = 'Gemini · ' + g.m;
+            var page = await ctxText(7000, pn);
+            var sys = RULES + '\n\nChapter: ' + title + ' | Page ' + (pn || curPage()) + '\nPAGE TEXT:\n' + (page || '(is page ka text nahi mila - shayad scanned image hai)');
+            var g = await gemini(sys, past.concat([{ r: 'u', t: q, i: img || '' }]), on); ans = g.t; label = 'Gemini · ' + g.m;
           } catch(e){ if(!keyErr(e) && mode === 'auto' && await hasGemma()) eng = 'device'; else throw e; }
         }
         if(eng === 'device'){
-          bub.innerHTML = '<span style="color:var(--soft)">Gemma soch raha hai…</span>';
-          var pg = await ctxText(1300);
-          ans = await gemma('<start_of_turn>user\n' + RULES + '\n\nChapter: ' + title + ' | Page ' + curPage() + '\nPAGE TEXT:\n' + (pg || '(no text)') + '\n\nStudent question: ' + q + '<end_of_turn>\n<start_of_turn>model\n');
-          label = 'Gemma · on-device'; on(ans);
+          bub.innerHTML = '<span style="color:var(--soft)">Offline AI soch raha hai…</span>';
+          var pg = await ctxText(1300, pn);
+          ans = await gemma(gprompt(RULES, 'Chapter: ' + title + ' | Page ' + (pn || curPage()) + '\nPAGE TEXT:\n' + (pg || '(no text)') + '\n\nStudent question: ' + q));
+          label = 'Offline AI'; on(ans);
         }
         if(!ans) throw new Error('Khaali jawab aaya.');
         bub.innerHTML = md(ans) + '<span class="eng">' + esc(label) + '</span>';
+        try { pqSuggest(bub, q); } catch(se){}
         hist.push({ r: 'u', t: q }, { r: 'a', t: ans });
       }
     } catch(e){ bub.className = 'aiM a err'; bub.innerHTML = md(nice(e)); }

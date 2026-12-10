@@ -1,0 +1,1 @@
+window.REMOTE_PDFS = {};

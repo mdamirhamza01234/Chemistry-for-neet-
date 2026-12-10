@@ -16,7 +16,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - uses: actions/setup-java@v4
         with:
@@ -24,11 +24,23 @@ jobs:
           java-version: 21
 
       - name: Arrange web files into www/
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           mkdir -p www/pdfs www/libs/wasm
           cp index.html pdf-viewer.html knowledge.js figures.js www/
           cp -r figs www/figs
           cp -r pdfjs-wasm www/pdfjs-wasm
+          cp pyq-index.js remote-pdfs.js www/
+          [ -d pyq ] && cp -r pyq www/pyq || true
+          sed -i "s/var APP_BUILD = 0;/var APP_BUILD = ${{ github.run_number }};/" www/index.html
+          grep -c "var APP_BUILD = ${{ github.run_number }};" www/index.html
+          if [ -n "$HF_TOKEN" ]; then
+            sed -i "s|var HF_BUILTIN = '';|var HF_BUILTIN = '$HF_TOKEN';|" www/index.html
+            grep -c "var HF_BUILTIN = 'hf_" www/index.html
+          else
+            echo "HF_TOKEN secret nahi mila - app me token manually daalna padega"
+          fi
           python3 arrange.py
           cp genai_bundle.mjs www/libs/ 2>/dev/null || true
           cp genai_wasm* www/libs/wasm/ 2>/dev/null || true
@@ -56,6 +68,31 @@ jobs:
             echo "::warning::GemmaPlugin.java / MainActivity.java repo root mein nahi mili - offline Gemma plugin skip"
           fi
 
+      - name: Add update notifier (background notification)
+        run: |
+          D=android/app/src/main/java/com/neet/chemistry
+          mkdir -p "$D"
+          cp UpdateChecker.java AppUpdaterPlugin.java PdfFetchPlugin.java "$D/"
+          sed -i '0,/^dependencies {/s//dependencies {\n    implementation "androidx.work:work-runtime:2.9.1"/' android/app/build.gradle
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q POST_NOTIFICATIONS "$M" || sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <application#' "$M"
+          FP=android/app/src/main/res/xml/file_paths.xml
+          if [ -f "$FP" ] && ! grep -q "cache-path" "$FP"; then sed -i 's#</paths>#    <cache-path name="skc_updates" path="." />\n</paths>#' "$FP"; fi
+          grep -n "fileprovider" "$M" | head -2; cat "$FP" 2>/dev/null | head -12
+          mkdir -p android/app/src/main/res/values
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="update_build">%s</string>\n    <string name="update_repo">%s</string>\n</resources>\n' "${{ github.run_number }}" "${{ github.repository }}" > android/app/src/main/res/values/update_info.xml
+          if ! grep -q "UpdateChecker.init" "$D/MainActivity.java"; then
+            [ -f MainActivity.orig ] || cp "$D/MainActivity.java" MainActivity.orig
+            cp MainActivity.update-only.txt "$D/MainActivity.java"
+            echo "MainActivity: update-only version used"
+          fi
+          echo "Update notifier added (build ${{ github.run_number }})"
+
+      - name: Shrink APK (arm64 only)
+        run: |
+          sed -i '0,/defaultConfig {/s//defaultConfig {\n        ndk { abiFilters "arm64-v8a" }/' android/app/build.gradle
+          grep -n -A1 "defaultConfig {" android/app/build.gradle | head -4
+
       - name: Set app icon
         run: |
           pip install pillow
@@ -82,18 +119,35 @@ jobs:
           print('icons written')
           PY
 
+      - name: Use fixed signing key
+        run: |
+          mkdir -p ~/.android
+          cp debug.keystore ~/.android/debug.keystore
+          keytool -list -keystore ~/.android/debug.keystore -storepass android 2>&1 | tail -2
+
       - name: Build debug APK
         working-directory: android
         run: |
           chmod +x gradlew
+          D=app/src/main/java/com/neet/chemistry
           if ! ./gradlew assembleDebug --no-daemon; then
-            echo "::warning::Gemma plugin ke saath build fail hua - plugin ke bina dobara build kar raha hoon"
-            D=app/src/main/java/com/neet/chemistry
+            echo "::warning::Gemma plugin ke saath build fail hua - plugin ke bina dobara build kar raha hoon (update notifier rahega)"
             rm -f "$D/GemmaPlugin.java"
-            if [ -f ../MainActivity.orig ]; then cp ../MainActivity.orig "$D/MainActivity.java"; fi
             sed -i '/tasks-genai/d' app/build.gradle
-            ./gradlew assembleDebug --no-daemon
+            cp ../MainActivity.update-only.txt "$D/MainActivity.java"
+            if ! ./gradlew assembleDebug --no-daemon; then
+              echo "::warning::Update notifier ke saath bhi build fail hua - uske bina build kar raha hoon"
+              rm -f "$D/UpdateChecker.java" "$D/AppUpdaterPlugin.java"
+              sed -i '/androidx.work:work-runtime/d' app/build.gradle
+              if [ -f ../MainActivity.orig ]; then cp ../MainActivity.orig "$D/MainActivity.java"; fi
+              ./gradlew assembleDebug --no-daemon
+            fi
           fi
+
+      - name: Show APK signature
+        run: |
+          AS=$(ls $ANDROID_HOME/build-tools/*/apksigner 2>/dev/null | tail -1)
+          if [ -n "$AS" ]; then "$AS" verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | head -3 || true; else echo "apksigner not found"; fi
 
       - name: Name the APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Chemistry-for-NEET.apk
@@ -108,4 +162,5 @@ jobs:
         with:
           tag_name: build-${{ github.run_number }}
           name: Chemistry for NEET - build ${{ github.run_number }}
+          body: ${{ github.event.head_commit.message }}
           files: Chemistry-for-NEET.apk
